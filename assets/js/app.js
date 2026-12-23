@@ -130,23 +130,25 @@ window.PharmacyApp = (() => {
     applyCmsToPage(baseProfile);
 
     try {
-      const { profile } = await apiFetch('api/profile.php');
-      const merged = localOverride ? { ...profile, ...localOverride } : profile;
-      applyCmsToPage(merged);
-      const updEl = document.getElementById('lastUpdatedValue');
-      if (updEl && profile.last_updated) updEl.textContent = formatDateTime(profile.last_updated);
-      return merged;
-    } catch {
-      if (window.PharmacyStore && window.PharmacyStore.fetchPublishedConfig) {
-        const cfg = await window.PharmacyStore.fetchPublishedConfig();
-        if (cfg && cfg.profile) {
-          const merged = localOverride ? { ...cfg.profile, ...localOverride } : cfg.profile;
-          applyCmsToPage(merged);
-          return merged;
-        }
+      const data = await apiFetch('api/profile.php');
+      if (data && data.profile) {
+        const merged = localOverride ? { ...data.profile, ...localOverride } : data.profile;
+        applyCmsToPage(merged);
+        const updEl = document.getElementById('lastUpdatedValue');
+        if (updEl && data.profile.last_updated) updEl.textContent = formatDateTime(data.profile.last_updated);
+        return merged;
       }
-      return baseProfile;
+    } catch { /* fall through to pharmacy-config.json */ }
+
+    if (window.PharmacyStore && window.PharmacyStore.fetchPublishedConfig) {
+      const cfg = await window.PharmacyStore.fetchPublishedConfig();
+      if (cfg && cfg.profile) {
+        const merged = localOverride ? { ...cfg.profile, ...localOverride } : cfg.profile;
+        applyCmsToPage(merged);
+        return merged;
+      }
     }
+    return baseProfile;
   }
 
   function initCommon() {
