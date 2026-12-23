@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Arogya Hospital Pharmacy | 24×7 Live PTR/PTC Medicine Directory (UP FSDA Compliant)</title>
-  <meta name="description" content="Check live PTR, PTC, and MRP medicine prices at Arogya Multispeciality Hospital Pharmacy, Gomti Nagar, Lucknow. 24×7 open, UP FSDA Circular FSDA/OC/2026-27/3208 & DPCO 2013 compliant.">
-  <meta property="og:title" content="Arogya Hospital Pharmacy | 24×7 Live Medicine Directory">
-  <meta property="og:description" content="Transparent PTR, PTC & MRP medicine rates, verified UP FSDA drug licences, and 24×7 registered pharmacist support.">
+  <title>Arogya Pharmacy | Trusted 24×7 Online &amp; Hospital Pharmacy (Lucknow)</title>
+  <meta name="description" content="Order genuine prescription &amp; OTC medicines with transparent PTR/PTC/MRP pricing, pharmacist review, and fast Lucknow delivery. UP FSDA Circular FSDA/OC/2026-27/3208 compliant.">
+  <meta property="og:title" content="Arogya Pharmacy | Trusted 24×7 Online &amp; Hospital Pharmacy">
+  <meta property="og:description" content="Search medicines by brand or generic salt, upload prescriptions safely, and consult our registered pharmacists 24×7.">
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,194 +14,136 @@
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
+  <a href="#mainContent" class="skip-link">Skip to main content</a>
+
   <header class="site-header">
     <div class="container">
       <div class="header-inner">
-        <a href="index.html" class="brand-block" style="text-decoration:none;">
+        <a href="index.html" class="brand-block" aria-label="Arogya Pharmacy Home">
           <div class="brand-icon" aria-hidden="true">Rx</div>
           <div>
-            <p class="brand-title" id="headerPharmacyName">Arogya Multispeciality Hospital Pharmacy</p>
-            <p class="brand-sub">UP FSDA Circular FSDA/OC/2026-27/3208</p>
+            <p class="brand-title" id="headerPharmacyName">Arogya Pharmacy</p>
+            <p class="brand-sub">UP FSDA Lic: UP/LKO/20/2024/0841 · 24×7 Open</p>
           </div>
         </a>
         <div class="header-meta">
-          <span class="badge-247" data-i18n="badge_247">24×7 Open</span>
-          <span class="pill-updated">
-            <span data-i18n="last_updated">Last Stock Updated:</span>&nbsp;<strong id="lastUpdatedValue">—</strong>
-          </span>
+          <a href="prescription.html" class="btn btn-accent btn-sm">Upload Prescription</a>
+          <a href="cart.html" class="btn btn-outline btn-sm" aria-label="View Cart">
+            Cart (<span data-cart-count>0</span>)
+          </a>
           <button type="button" id="langToggleBtn" class="btn btn-outline btn-sm" aria-label="Switch Language">हिंदी</button>
-          <a href="#contact" class="btn btn-accent btn-sm">Request Medicine</a>
         </div>
       </div>
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="index.html" class="nav-link active" data-i18n="nav_directory">Medicine Directory</a>
-        <a href="credentials.html" class="nav-link" data-i18n="nav_credentials">Licences &amp; Pharmacists</a>
-        <a href="qr-standee.html" class="nav-link" data-i18n="nav_standee">QR Standee</a>
-        <a href="#services" class="nav-link">Services</a>
-        <a href="#faq" class="nav-link">FAQ</a>
+        <a href="index.html" class="nav-link active">Home &amp; Search</a>
+        <a href="prescription.html" class="nav-link">Upload Prescription</a>
+        <a href="credentials.html" class="nav-link">Licences &amp; Pharmacists</a>
+        <a href="qr-standee.html" class="nav-link">QR Standee</a>
       </nav>
     </div>
   </header>
 
-  <main class="main-content">
+  <main id="mainContent" class="main-content">
     <div class="container">
-      <!-- Above-the-Fold Split Hero (Dribbble Online Pharmacy Style) -->
-      <section class="hero-split">
+      <!-- Calm, Reassuring Hero + Prominent Search -->
+      <section class="hero-calm" aria-labelledby="heroHeading">
+        <h1 id="heroHeading">Safe, Transparent Medicines—Guided by Real Pharmacists</h1>
+        <p style="color:var(--text-muted); max-width:66ch; margin:0 0 18px;">
+          Find your prescribed or everyday medicines by brand or generic salt. Every price shows verified MRP &amp; hospital PTC rates—no hidden charges, no login required to browse.
+        </p>
+
+        <div class="search-wrap" role="search">
+          <label for="searchInput" class="sr-only">Search medicines by brand or generic salt</label>
+          <input type="search" id="searchInput" class="input pill-search" placeholder="Search by brand (e.g. Dolo 650) or generic salt (e.g. Paracetamol)..." autocomplete="off" aria-autocomplete="list" aria-controls="autocompleteList">
+          <div id="autocompleteList" class="autocomplete-list" role="listbox" aria-label="Search suggestions"></div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:16px;">
+          <a href="prescription.html" class="btn btn-accent">Upload Prescription</a>
+          <a href="tel:+915224001234" class="btn btn-primary">Talk to a Pharmacist (+91 522 400 1234)</a>
+        </div>
+      </section>
+
+      <!-- Trust Strip -->
+      <section class="grid-3" style="margin-bottom:24px;" aria-label="Pharmacy Trust Guarantees">
+        <div class="card" style="margin:0; padding:16px;">
+          <strong>Licensed &amp; Audited</strong>
+          <p style="margin:4px 0 0; font-size:var(--text-sm); color:var(--text-muted);">Form 20/21: UP/LKO/20/2024/0841 · UP FSDA Circular 3208</p>
+        </div>
+        <div class="card" style="margin:0; padding:16px;">
+          <strong>Pharmacist-Led 24×7</strong>
+          <p style="margin:4px 0 0; font-size:var(--text-sm); color:var(--text-muted);">Every Rx order reviewed by a UPPC-registered pharmacist.</p>
+        </div>
+        <div class="card" style="margin:0; padding:16px;">
+          <strong>Safe Payment &amp; Delivery</strong>
+          <p style="margin:4px 0 0; font-size:var(--text-sm); color:var(--text-muted);">UPI, Card, or Cash on Delivery · Same-day Lucknow dispatch.</p>
+        </div>
+      </section>
+
+      <!-- Refill Reminder Prompt for Returning Users -->
+      <section id="refillBanner" class="alert alert-info" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px;">
         <div>
-          <span class="badge-247" style="background:rgba(255,255,255,0.2); color:#fff; margin-bottom:12px;">UP FSDA Circular FSDA/OC/2026-27/3208</span>
-          <h1 data-i18n="hero_title">Transparent PTR, PTC &amp; MRP Medicine Rates for Patients &amp; Families</h1>
-          <p data-i18n="hero_sub">Verify live hospital pharmacy stock and government-regulated prices in seconds—24×7 open in Gomti Nagar, Lucknow with zero login required.</p>
-          <div class="hero-actions">
-            <a href="#directory" class="btn btn-white">Search Live Medicines</a>
-            <a href="credentials.html" class="btn btn-ghost-white">Verify Drug Licences</a>
-          </div>
+          <strong>Need a monthly refill?</strong> Returning patients can quickly re-upload or check saved prescriptions.
         </div>
-        <div class="hero-bento" aria-label="Pharmacy Highlights">
-          <div class="bento-stat">
-            <strong>24×7</strong>
-            <span>Open All Days</span>
-          </div>
-          <div class="bento-stat">
-            <strong>100%</strong>
-            <span>DPCO / NPPA Rates</span>
-          </div>
-          <div class="bento-stat">
-            <strong>2°C–8°C</strong>
-            <span>Cold-Chain Certified</span>
-          </div>
-          <div class="bento-stat">
-            <strong>Form 20/21</strong>
-            <span>Verified Licences</span>
-          </div>
+        <a href="prescription.html" class="btn btn-primary btn-sm">Refill Prescription</a>
+      </section>
+
+      <!-- Category Tiles -->
+      <section aria-labelledby="catHeading">
+        <h2 id="catHeading" style="font-size:var(--text-xl); margin:0 0 12px;">Browse by Category</h2>
+        <div class="category-tiles" role="group" aria-label="Medicine Categories">
+          <button type="button" class="cat-tile active" data-tile="All">All Medicines</button>
+          <button type="button" class="cat-tile" data-tile="Rx">Prescription (Rx)</button>
+          <button type="button" class="cat-tile" data-tile="OTC">OTC &amp; Everyday</button>
+          <button type="button" class="cat-tile" data-tile="Cardiac">Health Conditions</button>
+          <button type="button" class="cat-tile" data-tile="Supplements">Wellness &amp; Vitamins</button>
+          <button type="button" class="cat-tile" data-tile="Pediatrics">Baby &amp; Child Care</button>
+          <button type="button" class="cat-tile" data-tile="Emergency">Devices &amp; Emergency</button>
         </div>
       </section>
 
-      <!-- Social Proof & Trust Architecture -->
-      <section class="trust-strip" aria-label="Trust and Patient Reviews">
-        <article class="trust-card">
-          <div class="trust-stars" aria-label="5 out of 5 stars">★★★★★ · 4.9/5 Patient Rating</div>
-          <strong>100% UP FSDA &amp; DPCO Compliant</strong>
-          <p style="margin:4px 0 0; font-size:0.88rem; color:var(--text-muted);">Every medicine displays exact PTR, PTC, and MRP per Circular FSDA/OC/2026-27/3208.</p>
-        </article>
-        <article class="trust-card">
-          <div class="trust-stars" aria-hidden="true">24×7 Pharmacist Coverage</div>
-          <strong>“Transparent billing during our midnight ICU admission.”</strong>
-          <p style="margin:4px 0 0; font-size:0.88rem; color:var(--text-muted);">— Rajeshwari Devi, Patient Attendant, Lucknow</p>
-        </article>
-        <article class="trust-card">
-          <div class="trust-stars" aria-hidden="true">Cold-Chain Certified</div>
-          <strong>“Verified Form 20/21 licences &amp; genuine hospital stock.”</strong>
-          <p style="margin:4px 0 0; font-size:0.88rem; color:var(--text-muted);">— Dr. A. K. Mishra, Consulting Physician</p>
-        </article>
-      </section>
-
-      <!-- Live Medicine Directory -->
-      <section id="directory" aria-label="Live Medicine Directory">
-        <h2 class="section-heading">Live Medicine Stock &amp; Price Directory</h2>
-        <p class="section-sub">Search by brand name, generic salt, or manufacturer. Updated in real time by our pharmacy team.</p>
-
-        <div class="card" aria-label="Search and Filter Medicines">
-          <div class="controls-grid">
-            <input type="search" id="searchInput" class="input pill-search" data-i18n-placeholder="search_placeholder" placeholder="Search for medicines, generic salts, or manufacturers..." aria-label="Search medicines">
-            <label class="toggle-label">
-              <input type="checkbox" id="inStockToggle">
-              <span data-i18n="in_stock_only">In Stock Only</span>
+      <!-- Search Results & Filters -->
+      <section id="catalogSection" aria-labelledby="resultsHeading">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:12px;">
+          <h2 id="resultsHeading" style="font-size:var(--text-xl); margin:0;">Medicines &amp; Health Products (<span id="resultCount">0</span>)</h2>
+          <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+            <select id="filterRx" class="select" style="width:auto;" aria-label="Filter by Prescription Requirement">
+              <option value="all">Rx &amp; OTC</option>
+              <option value="rx">Prescription (Rx) Only</option>
+              <option value="otc">OTC Only</option>
+            </select>
+            <select id="filterForm" class="select" style="width:auto;" aria-label="Filter by Dosage Form">
+              <option value="all">All Forms</option>
+              <option value="Tablet / Capsule">Tablet / Capsule</option>
+              <option value="Syrup">Syrup</option>
+              <option value="Injection">Injection</option>
+              <option value="Ointment">Ointment</option>
+              <option value="Drops">Drops</option>
+            </select>
+            <select id="sortOrder" class="select" style="width:auto;" aria-label="Sort Medicines">
+              <option value="name">Sort: Name (A–Z)</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+            <label style="display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 12px; border:1px solid var(--color-border); border-radius:var(--radius-sm); background:#fff; cursor:pointer;">
+              <input type="checkbox" id="inStockOnly">
+              <span>In Stock Only</span>
             </label>
           </div>
-          <div class="chips-row" id="categoryChips" role="group" aria-label="Filter by Category"></div>
         </div>
 
-        <div class="table-wrap responsive-hide">
-          <table>
-            <thead>
-              <tr>
-                <th data-i18n="col_brand">Brand Name</th>
-                <th data-i18n="col_generic">Generic / Salt</th>
-                <th data-i18n="col_mfg">Manufacturer</th>
-                <th data-i18n="col_ptr">PTR (Buy)</th>
-                <th data-i18n="col_ptc">PTC (Sell)</th>
-                <th data-i18n="col_mrp">MRP</th>
-                <th data-i18n="col_status">Stock Status</th>
-              </tr>
-            </thead>
-            <tbody id="medicineTableBody"></tbody>
-          </table>
-        </div>
+        <div id="productsGrid" class="products-grid"></div>
 
-        <div class="mobile-cards" id="medicineMobileCards"></div>
-        <p id="emptyState" class="card" style="display:none; text-align:center; color:var(--text-muted);" data-i18n="no_results">No medicines match your search.</p>
-      </section>
-
-      <!-- Services / Offerings Grid -->
-      <section id="services" style="margin-top:32px;">
-        <h2 class="section-heading">24×7 Hospital Pharmacy Services</h2>
-        <p class="section-sub">Designed for fast, accurate dispensing for both in-patient wards and walk-in retail patients.</p>
-        <div class="services-grid">
-          <article class="service-card">
-            <div>
-              <h3>24×7 IPD &amp; Emergency Dispensing</h3>
-              <p>Immediate availability of life-saving injectables, IV fluids, and ICU consumables around the clock.</p>
-            </div>
-            <a href="#contact" class="btn btn-outline btn-sm">Request Urgent Stock</a>
-          </article>
-          <article class="service-card">
-            <div>
-              <h3>Cold-Chain Insulin &amp; Biologics</h3>
-              <p>2°C–8°C temperature-monitored storage for insulins, vaccines, and critical-care biologics.</p>
-            </div>
-            <a href="#directory" class="btn btn-outline btn-sm">Check Cold-Chain Stock</a>
-          </article>
-          <article class="service-card">
-            <div>
-              <h3>DPCO &amp; Generic Salt Guidance</h3>
-              <p>Licensed pharmacists help you compare branded and equivalent generic salts with full PTR/PTC clarity.</p>
-            </div>
-            <a href="credentials.html" class="btn btn-outline btn-sm">Meet Our Pharmacists</a>
-          </article>
-        </div>
-      </section>
-
-      <!-- FAQ Accordion -->
-      <section id="faq">
-        <h2 class="section-heading">Frequently Asked Questions</h2>
-        <p class="section-sub">Clear answers on pricing, compliance, and 24×7 medicine availability.</p>
-        <div class="faq-list">
-          <details class="faq-item">
-            <summary>What is the difference between PTR, PTC, and MRP?</summary>
-            <div class="faq-answer">PTR (Price to Retailer) is the pharmacy's purchase rate, PTC (Price to Consumer / Hospital Billing Rate) is the transparent selling price, and MRP is the Maximum Retail Price printed on the pack.</div>
-          </details>
-          <details class="faq-item">
-            <summary>Are your drug licences and pharmacists verified?</summary>
-            <div class="faq-answer">Yes. Our active Form 20, Form 21, and Form 20B/21B licences along with our 2-shift UPPC-registered pharmacist roster are publicly listed on the <a href="credentials.html">Licences &amp; Pharmacists</a> page.</div>
-          </details>
-          <details class="faq-item">
-            <summary>What if a prescribed medicine is marked "Out of Stock"?</summary>
-            <div class="faq-answer">Use the quick request form below or call our 24×7 counter directly. Our pharmacist will either arrange urgent procurement or suggest an exact equivalent generic salt.</div>
-          </details>
-          <details class="faq-item">
-            <summary>Do I need to create an account to check prices?</summary>
-            <div class="faq-answer">No. In compliance with UP FSDA Circular FSDA/OC/2026-27/3208, the public directory is 100% open with zero login required.</div>
-          </details>
-        </div>
-      </section>
-
-      <!-- Frictionless Contact / Medicine Inquiry -->
-      <section id="contact" class="card">
-        <div class="grid-2" style="align-items:center;">
-          <div>
-            <h2 style="margin-top:0;">Need an Urgent Medicine or Price Check?</h2>
-            <p style="color:var(--text-muted); margin-bottom:16px;">Send your requirement directly to our duty pharmacist or call our 24×7 counter for immediate assistance.</p>
-            <div style="display:flex; flex-wrap:wrap; gap:10px;">
-              <a href="tel:+915224001234" class="btn btn-primary">Call +91 522 400 1234</a>
-              <a href="https://wa.me/915224001234?text=Hello%20Arogya%20Pharmacy%2C%20I%20need%20to%20check%20medicine%20availability." target="_blank" rel="noopener noreferrer" class="btn btn-outline">WhatsApp Counter</a>
-            </div>
+        <!-- Helpful Empty State -->
+        <div id="emptyState" class="card" style="display:none; text-align:center; padding:32px 20px;">
+          <h3 style="margin-top:0;">We couldn’t find an exact match</h3>
+          <p style="color:var(--text-muted); max-width:50ch; margin:0 auto 16px;">
+            Try searching by the generic salt name (for example, <em>Paracetamol</em> instead of a brand), or ask our duty pharmacist for help.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px;">
+            <button type="button" id="resetFiltersBtn" class="btn btn-outline">Clear All Filters</button>
+            <a href="tel:+915224001234" class="btn btn-primary">Talk to a Pharmacist</a>
           </div>
-          <form id="inquiryForm" style="display:grid; gap:10px;">
-            <input type="text" id="inqName" class="input" placeholder="Your Name *" required aria-label="Your Name">
-            <input type="tel" id="inqPhone" class="input" placeholder="Phone or WhatsApp Number *" required aria-label="Phone or WhatsApp Number">
-            <input type="text" id="inqMed" class="input" placeholder="Medicine Name / Requirement *" required aria-label="Medicine Requirement">
-            <button type="submit" class="btn btn-primary">Send Inquiry to Duty Pharmacist</button>
-          </form>
         </div>
       </section>
     </div>
@@ -211,148 +153,183 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-col">
-          <h4>Arogya Hospital Pharmacy</h4>
-          <p style="margin:0;">Sector 12, Gomti Nagar, Lucknow, Uttar Pradesh – 226010</p>
-          <p style="margin:6px 0 0;"><strong>Hours:</strong> Open 24×7 (Day &amp; Night Shifts)</p>
+          <h4>Arogya Pharmacy</h4>
+          <p style="margin:0;">Sector 12, Gomti Nagar, Lucknow, UP – 226010</p>
+          <p style="margin:6px 0 0;">Hours: Open 24×7 (Day &amp; Night Pharmacists)</p>
         </div>
         <div class="footer-col">
-          <h4>Quick Links</h4>
+          <h4>Customer Care</h4>
           <ul>
-            <li><a href="index.html">Medicine Directory</a></li>
-            <li><a href="credentials.html">Drug Licences &amp; Pharmacists</a></li>
-            <li><a href="qr-standee.html">Printable A5 QR Standee</a></li>
-            <li><a href="admin.html" data-i18n="nav_staff">Staff Portal</a></li>
+            <li><a href="prescription.html">Upload Prescription</a></li>
+            <li><a href="cart.html">View Cart &amp; Checkout</a></li>
+            <li><a href="credentials.html">Licences &amp; Pharmacists</a></li>
+            <li><a href="admin.html">Staff Admin Portal</a></li>
           </ul>
         </div>
         <div class="footer-col">
-          <h4>Compliance &amp; Support</h4>
+          <h4>Compliance &amp; Policies</h4>
           <ul>
-            <li><a href="tel:+915224001234">+91 522 400 1234</a></li>
             <li><span>UP FSDA Circular FSDA/OC/2026-27/3208</span></li>
-            <li><span>DPCO 2013 / NPPA Guidelines</span></li>
+            <li><span>DPCO 2013 / NPPA Regulated Pricing</span></li>
+            <li><a href="tel:+915224001234">24×7 Helpline: +91 522 400 1234</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-inner">
-        <span data-i18n="footer_compliance">Compliant with UP FSDA Circular FSDA/OC/2026-27/3208 &amp; DPCO 2013 / NPPA Guidelines.</span>
-        <strong data-i18n="footer_built">Built by RUSA TECH</strong>
+        <span>All medicine information is reviewed for accuracy. Always consult a doctor or pharmacist before starting a new medicine.</span>
+        <strong>Built by RUSA TECH</strong>
       </div>
     </div>
   </footer>
 
   <script src="assets/js/i18n.js"></script>
   <script src="assets/js/app.js"></script>
+  <script src="assets/js/store.js"></script>
   <script>
-    (() => {
+    (async () => {
+      PharmacyApp.initCommon();
+      PharmacyStore.updateCartBadge();
+
       const searchInput = document.getElementById('searchInput');
-      const inStockToggle = document.getElementById('inStockToggle');
-      const categoryChips = document.getElementById('categoryChips');
-      const tableBody = document.getElementById('medicineTableBody');
-      const mobileCards = document.getElementById('medicineMobileCards');
+      const autocompleteList = document.getElementById('autocompleteList');
+      const productsGrid = document.getElementById('productsGrid');
       const emptyState = document.getElementById('emptyState');
+      const resultCount = document.getElementById('resultCount');
+      const filterRx = document.getElementById('filterRx');
+      const filterForm = document.getElementById('filterForm');
+      const sortOrder = document.getElementById('sortOrder');
+      const inStockOnly = document.getElementById('inStockOnly');
 
-      let activeCategory = 'All';
-      let categoriesLoaded = false;
-      let debounceTimer = null;
+      let activeTile = 'All';
+      const catalog = await PharmacyStore.fetchCatalog();
 
-      function renderChips(categories) {
-        if (categoriesLoaded) return;
-        categoriesLoaded = true;
-        const allList = ['All', ...categories];
-        categoryChips.innerHTML = '';
-        allList.forEach((cat) => {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'chip' + (cat === activeCategory ? ' active' : '');
-          btn.textContent = cat === 'All' ? PharmacyApp.t('cat_all') : cat;
-          if (cat === 'All') btn.setAttribute('data-i18n', 'cat_all');
-          btn.addEventListener('click', () => {
-            activeCategory = cat;
-            categoryChips.querySelectorAll('.chip').forEach((c) => c.classList.remove('active'));
-            btn.classList.add('active');
-            fetchMedicines();
-          });
-          categoryChips.appendChild(btn);
-        });
+      function escapeHtml(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       }
 
-      function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
+      function renderAutocomplete(query) {
+        const q = query.trim();
+        if (q.length < 2) {
+          autocompleteList.classList.remove('open');
+          autocompleteList.innerHTML = '';
+          return;
+        }
+        const matches = catalog.filter((m) => PharmacyStore.matchesQuery(m, q)).slice(0, 6);
+        if (!matches.length) {
+          autocompleteList.classList.remove('open');
+          return;
+        }
+        autocompleteList.innerHTML = matches.map((m) => `
+          <a href="product.html?id=${m.id}" class="autocomplete-item" role="option">
+            <div>
+              <strong>${escapeHtml(m.brand_name)}</strong>
+              <div style="font-size:0.82rem; color:var(--color-text-muted);">${escapeHtml(m.generic_name)}</div>
+            </div>
+            <span class="badge ${m.rx_required ? 'badge-rx' : 'badge-otc'}">${m.rx_required ? 'Rx' : 'OTC'}</span>
+          </a>
+        `).join('');
+        autocompleteList.classList.add('open');
       }
 
-      function renderMedicines(items) {
-        if (!items.length) {
-          tableBody.innerHTML = '';
-          mobileCards.innerHTML = '';
+      function renderProducts() {
+        const q = searchInput.value.trim();
+        let list = catalog.filter((m) => PharmacyStore.matchesQuery(m, q));
+
+        if (activeTile === 'Rx') list = list.filter((m) => m.rx_required);
+        else if (activeTile === 'OTC') list = list.filter((m) => !m.rx_required);
+        else if (activeTile !== 'All') list = list.filter((m) => m.category === activeTile);
+
+        if (filterRx.value === 'rx') list = list.filter((m) => m.rx_required);
+        if (filterRx.value === 'otc') list = list.filter((m) => !m.rx_required);
+        if (filterForm.value !== 'all') list = list.filter((m) => m.dosage_form === filterForm.value);
+        if (inStockOnly.checked) list = list.filter((m) => m.stock_status === 'In Stock');
+
+        if (sortOrder.value === 'price-asc') list.sort((a, b) => a.ptc - b.ptc);
+        else if (sortOrder.value === 'price-desc') list.sort((a, b) => b.ptc - a.ptc);
+        else list.sort((a, b) => a.brand_name.localeCompare(b.brand_name));
+
+        resultCount.textContent = String(list.length);
+        if (!list.length) {
+          productsGrid.innerHTML = '';
           emptyState.style.display = 'block';
           return;
         }
         emptyState.style.display = 'none';
 
-        tableBody.innerHTML = items.map((m) => `
-          <tr>
-            <td><strong>${escapeHtml(m.brand_name)}</strong><br><small style="color:var(--text-muted)">${escapeHtml(m.category)}</small></td>
-            <td>${escapeHtml(m.generic_name)}</td>
-            <td>${escapeHtml(m.manufacturer)}</td>
-            <td class="price-num">${PharmacyApp.formatCurrency(m.ptr)}</td>
-            <td class="price-num">${PharmacyApp.formatCurrency(m.ptc)}</td>
-            <td class="price-num">${PharmacyApp.formatCurrency(m.mrp)}</td>
-            <td><span class="${PharmacyApp.statusBadgeClass(m.stock_status)}">${escapeHtml(m.stock_status)}</span></td>
-          </tr>
-        `).join('');
-
-        mobileCards.innerHTML = items.map((m) => `
-          <article class="med-card">
-            <div class="med-card-top">
+        productsGrid.innerHTML = list.map((m) => {
+          const isOut = m.stock_status === 'Out of Stock';
+          return `
+            <article class="product-card">
               <div>
-                <strong>${escapeHtml(m.brand_name)}</strong>
-                <div style="font-size:0.84rem; color:var(--text-muted);">${escapeHtml(m.generic_name)}</div>
-                <div style="font-size:0.8rem; color:var(--text-muted);">${escapeHtml(m.manufacturer)} · ${escapeHtml(m.category)}</div>
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:6px;">
+                  <span class="badge ${m.rx_required ? 'badge-rx' : 'badge-otc'}">${m.rx_required ? 'Rx Required' : 'OTC'}</span>
+                  <span class="${PharmacyApp.statusBadgeClass(m.stock_status)}">${escapeHtml(m.stock_status)}</span>
+                </div>
+                <h3 style="margin:0 0 4px; font-size:1.05rem;">
+                  <a href="product.html?id=${m.id}" style="color:var(--color-text);">${escapeHtml(m.brand_name)}</a>
+                </h3>
+                <p style="margin:0; font-size:0.88rem; color:var(--color-text-muted);">${escapeHtml(m.generic_name)}</p>
+                <p style="margin:4px 0 0; font-size:0.82rem; color:var(--color-text-muted);">${escapeHtml(m.dosage_form)} · ${escapeHtml(m.pack_size)}</p>
               </div>
-              <span class="${PharmacyApp.statusBadgeClass(m.stock_status)}">${escapeHtml(m.stock_status)}</span>
-            </div>
-            <div class="med-card-prices">
-              <div><small style="color:var(--text-muted)">PTR</small><div class="price-num">${PharmacyApp.formatCurrency(m.ptr)}</div></div>
-              <div><small style="color:var(--text-muted)">PTC</small><div class="price-num">${PharmacyApp.formatCurrency(m.ptc)}</div></div>
-              <div><small style="color:var(--text-muted)">MRP</small><div class="price-num">${PharmacyApp.formatCurrency(m.mrp)}</div></div>
-            </div>
-          </article>
-        `).join('');
+              <div>
+                <div class="price-row" style="margin-bottom:10px;">
+                  <span class="price-main">${PharmacyApp.formatCurrency(m.ptc)}</span>
+                  <span class="price-mrp">${PharmacyApp.formatCurrency(m.mrp)}</span>
+                  <span style="font-size:0.8rem; color:var(--color-primary); font-weight:600;">PTR: ${PharmacyApp.formatCurrency(m.ptr)}</span>
+                </div>
+                <div style="display:flex; gap:8px;">
+                  <a href="product.html?id=${m.id}" class="btn btn-outline btn-sm" style="flex:1;">Details</a>
+                  <button type="button" class="btn btn-primary btn-sm" style="flex:1;" ${isOut ? 'disabled' : ''} data-add-id="${m.id}">
+                    ${isOut ? 'Unavailable' : 'Add to Cart'}
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        productsGrid.querySelectorAll('[data-add-id]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = Number(btn.getAttribute('data-add-id'));
+            const med = catalog.find((x) => Number(x.id) === id);
+            if (!med) return;
+            PharmacyStore.addToCart(med, 1);
+            PharmacyApp.showToast(`${med.brand_name} added to cart.`);
+          });
+        });
       }
 
-      async function fetchMedicines() {
-        const params = new URLSearchParams();
-        if (searchInput.value.trim()) params.set('q', searchInput.value.trim());
-        if (activeCategory !== 'All') params.set('category', activeCategory);
-        if (inStockToggle.checked) params.set('in_stock', '1');
-
-        try {
-          const data = await PharmacyApp.apiFetch('api/medicines.php?' + params.toString());
-          renderChips(data.categories || []);
-          renderMedicines(data.medicines || []);
-        } catch (err) {
-          PharmacyApp.showToast(err.message, true);
-        }
-      }
-
-      document.getElementById('inquiryForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        PharmacyApp.showToast('Inquiry received! Our duty pharmacist will contact you shortly.');
-        e.target.reset();
+      document.querySelectorAll('.cat-tile').forEach((tile) => {
+        tile.addEventListener('click', () => {
+          document.querySelectorAll('.cat-tile').forEach((t) => t.classList.remove('active'));
+          tile.classList.add('active');
+          activeTile = tile.getAttribute('data-tile') || 'All';
+          renderProducts();
+        });
       });
 
       searchInput.addEventListener('input', () => {
-        clearTimeout(debounceTimer);
-        debounceTimer = setTimeout(fetchMedicines, 220);
+        renderAutocomplete(searchInput.value);
+        renderProducts();
       });
-      inStockToggle.addEventListener('change', fetchMedicines);
 
-      PharmacyApp.initCommon();
-      fetchMedicines();
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.search-wrap')) autocompleteList.classList.remove('open');
+      });
+
+      [filterRx, filterForm, sortOrder, inStockOnly].forEach((el) => el.addEventListener('change', renderProducts));
+
+      document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+        searchInput.value = '';
+        activeTile = 'All';
+        filterRx.value = 'all';
+        filterForm.value = 'all';
+        inStockOnly.checked = false;
+        document.querySelectorAll('.cat-tile').forEach((t) => t.classList.toggle('active', t.getAttribute('data-tile') === 'All'));
+        renderProducts();
+      });
+
+      renderProducts();
     })();
   </script>
 </body>

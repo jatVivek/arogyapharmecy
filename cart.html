@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart | Arogya Pharmacy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a href="#mainContent" class="skip-link">Skip to main content</a>
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="index.html" class="brand-block">
+          <div class="brand-icon" aria-hidden="true">Rx</div>
+          <div>
+            <p class="brand-title">Arogya Pharmacy</p>
+            <p class="brand-sub">UP FSDA Lic: UP/LKO/20/2024/0841</p>
+          </div>
+        </a>
+        <div class="header-meta">
+          <a href="index.html" class="btn btn-outline btn-sm">Continue Shopping</a>
+          <a href="prescription.html" class="btn btn-accent btn-sm">Upload Prescription</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent" class="main-content">
+    <div class="container">
+      <h1 style="margin:0 0 16px;">Your Medicine Cart</h1>
+
+      <div id="rxAlert" class="alert alert-warn" style="display:none;">
+        <strong>Prescription required for Rx items:</strong> One or more items in your cart require a valid prescription.
+        <a href="prescription.html" style="font-weight:700; text-decoration:underline; margin-left:6px;">Upload Prescription Now</a>
+      </div>
+
+      <div class="checkout-layout">
+        <section>
+          <div id="cartItemsContainer"></div>
+          <div id="savedContainer" style="margin-top:24px;"></div>
+        </section>
+
+        <aside class="card" aria-label="Price Summary">
+          <h2 style="margin-top:0; font-size:var(--text-lg);">Price Breakdown</h2>
+          <div style="display:grid; gap:10px; font-size:var(--text-sm); margin-bottom:16px;">
+            <div style="display:flex; justify-content:space-between;"><span>MRP Total</span><span id="sumMrp">₹0.00</span></div>
+            <div style="display:flex; justify-content:space-between; color:var(--color-success);"><span>Pharmacy Discount</span><span id="sumDiscount">-₹0.00</span></div>
+            <div style="display:flex; justify-content:space-between;"><span>Coupon Discount</span><span id="sumCoupon">-₹0.00</span></div>
+            <div style="display:flex; justify-content:space-between;"><span>Delivery (Lucknow)</span><span id="sumDelivery">Free</span></div>
+            <div style="display:flex; justify-content:space-between;"><span>Estimated GST (Included)</span><span id="sumTax">₹0.00</span></div>
+            <hr style="border:none; border-top:1px solid var(--color-border); margin:4px 0;">
+            <div style="display:flex; justify-content:space-between; font-size:var(--text-lg); font-weight:700;"><span>Total Payable</span><span id="sumTotal">₹0.00</span></div>
+          </div>
+
+          <form id="couponForm" style="display:flex; gap:8px; margin-bottom:16px;">
+            <input type="text" id="couponInput" class="input" placeholder="Coupon (try AROGYA5)" aria-label="Coupon code">
+            <button type="submit" class="btn btn-outline">Apply</button>
+          </form>
+
+          <a href="checkout.html" id="proceedCheckoutBtn" class="btn btn-primary" style="width:100%;">Proceed to Checkout</a>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- Confirm Destructive Action Modal -->
+  <div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <h2 id="modalTitle" style="margin-top:0; font-size:var(--text-lg);">Remove Prescription Medicine?</h2>
+      <p style="color:var(--color-text-muted);">Are you sure you want to remove this prescribed item from your cart?</p>
+      <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:18px;">
+        <button type="button" id="cancelRemoveBtn" class="btn btn-outline">Keep Item</button>
+        <button type="button" id="confirmRemoveBtn" class="btn btn-danger">Remove</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script>
+    (() => {
+      let couponPct = 0;
+      let pendingRemoveIdx = null;
+      const modal = document.getElementById('confirmModal');
+
+      function render() {
+        const cart = PharmacyStore.getCart();
+        const saved = PharmacyStore.getSaved();
+        const prescriptions = PharmacyStore.getPrescriptions();
+        const hasRx = cart.some((i) => i.rx_required);
+
+        document.getElementById('rxAlert').style.display = (hasRx && !prescriptions.length) ? 'block' : 'none';
+        document.getElementById('proceedCheckoutBtn').style.display = cart.length ? 'inline-flex' : 'none';
+
+        const container = document.getElementById('cartItemsContainer');
+        if (!cart.length) {
+          container.innerHTML = `
+            <div class="card" style="text-align:center; padding:32px;">
+              <h2 style="margin-top:0;">Your cart is empty</h2>
+              <p style="color:var(--color-text-muted);">Search for medicines or upload your prescription to get started.</p>
+              <a href="index.html" class="btn btn-primary">Browse Medicines</a>
+            </div>
+          `;
+        } else {
+          container.innerHTML = cart.map((item, idx) => `
+            <article class="card" style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; align-items:center;">
+              <div>
+                <div style="display:flex; gap:8px; align-items:center; margin-bottom:4px;">
+                  <span class="badge ${item.rx_required ? 'badge-rx' : 'badge-otc'}">${item.rx_required ? (prescriptions.length ? 'Rx Uploaded' : 'Rx Required') : 'OTC'}</span>
+                  ${item.cold_chain ? '<span class="badge badge-otc">Cold-Chain</span>' : ''}
+                </div>
+                <strong style="font-size:1.05rem;">${item.brand_name}</strong>
+                <div style="font-size:var(--text-sm); color:var(--color-text-muted);">${item.generic_name} · ${item.pack_size}</div>
+                <div style="margin-top:4px; font-weight:700;">${PharmacyApp.formatCurrency(item.ptc)} × ${item.qty} = ${PharmacyApp.formatCurrency(item.ptc * item.qty)}</div>
+              </div>
+              <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="updateQty(${idx}, -1)" aria-label="Decrease quantity">−</button>
+                <span style="min-width:24px; text-align:center; font-weight:700;">${item.qty}</span>
+                <button type="button" class="btn btn-outline btn-sm" onclick="updateQty(${idx}, 1)" aria-label="Increase quantity">+</button>
+                <button type="button" class="btn btn-outline btn-sm" onclick="saveLater(${idx})">Save for later</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="requestRemove(${idx})">Remove</button>
+              </div>
+            </article>
+          `).join('');
+        }
+
+        const savedEl = document.getElementById('savedContainer');
+        savedEl.innerHTML = saved.length ? `
+          <h2 style="font-size:var(--text-lg);">Saved for Later (${saved.length})</h2>
+          ${saved.map((s, idx) => `
+            <div class="card" style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+              <div><strong>${s.brand_name}</strong><div style="font-size:var(--text-sm); color:var(--color-text-muted);">${PharmacyApp.formatCurrency(s.ptc)}</div></div>
+              <button type="button" class="btn btn-outline btn-sm" onclick="moveToCart(${idx})">Move to Cart</button>
+            </div>
+          `).join('')}
+        ` : '';
+
+        const mrpTotal = cart.reduce((s, i) => s + i.mrp * i.qty, 0);
+        const ptcTotal = cart.reduce((s, i) => s + i.ptc * i.qty, 0);
+        const discount = Math.max(0, mrpTotal - ptcTotal);
+        const couponAmt = ptcTotal * couponPct;
+        const afterCoupon = Math.max(0, ptcTotal - couponAmt);
+        const delivery = afterCoupon > 0 && afterCoupon < 500 ? 30 : 0;
+        const taxIncluded = afterCoupon * 0.12;
+        const finalTotal = afterCoupon + delivery;
+
+        document.getElementById('sumMrp').textContent = PharmacyApp.formatCurrency(mrpTotal);
+        document.getElementById('sumDiscount').textContent = '-' + PharmacyApp.formatCurrency(discount);
+        document.getElementById('sumCoupon').textContent = '-' + PharmacyApp.formatCurrency(couponAmt);
+        document.getElementById('sumDelivery').textContent = delivery === 0 ? 'Free' : PharmacyApp.formatCurrency(delivery);
+        document.getElementById('sumTax').textContent = PharmacyApp.formatCurrency(taxIncluded);
+        document.getElementById('sumTotal').textContent = PharmacyApp.formatCurrency(finalTotal);
+      }
+
+      window.updateQty = (idx, delta) => {
+        const cart = PharmacyStore.getCart();
+        if (!cart[idx]) return;
+        cart[idx].qty = Math.max(1, cart[idx].qty + delta);
+        PharmacyStore.saveCart(cart);
+        render();
+      };
+
+      window.saveLater = (idx) => {
+        const cart = PharmacyStore.getCart();
+        const saved = PharmacyStore.getSaved();
+        const [item] = cart.splice(idx, 1);
+        if (item) saved.push(item);
+        PharmacyStore.saveCart(cart);
+        PharmacyStore.saveForLaterList(saved);
+        render();
+      };
+
+      window.moveToCart = (idx) => {
+        const saved = PharmacyStore.getSaved();
+        const [item] = saved.splice(idx, 1);
+        if (item) PharmacyStore.addToCart(item, item.qty || 1);
+        PharmacyStore.saveForLaterList(saved);
+        render();
+      };
+
+      window.requestRemove = (idx) => {
+        const cart = PharmacyStore.getCart();
+        if (cart[idx] && cart[idx].rx_required) {
+          pendingRemoveIdx = idx;
+          modal.classList.add('open');
+        } else {
+          cart.splice(idx, 1);
+          PharmacyStore.saveCart(cart);
+          render();
+        }
+      };
+
+      document.getElementById('cancelRemoveBtn').addEventListener('click', () => {
+        pendingRemoveIdx = null;
+        modal.classList.remove('open');
+      });
+
+      document.getElementById('confirmRemoveBtn').addEventListener('click', () => {
+        if (pendingRemoveIdx !== null) {
+          const cart = PharmacyStore.getCart();
+          cart.splice(pendingRemoveIdx, 1);
+          PharmacyStore.saveCart(cart);
+          pendingRemoveIdx = null;
+        }
+        modal.classList.remove('open');
+        render();
+      });
+
+      document.getElementById('couponForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const code = document.getElementById('couponInput').value.trim().toUpperCase();
+        if (code === 'AROGYA5') {
+          couponPct = 0.05;
+          PharmacyApp.showToast('Coupon AROGYA5 applied (5% off).');
+        } else {
+          couponPct = 0;
+          PharmacyApp.showToast('Invalid coupon code. Try AROGYA5.', true);
+        }
+        render();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

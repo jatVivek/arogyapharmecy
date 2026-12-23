@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medicine Details | Arogya Pharmacy</title>
+  <meta name="description" content="View generic salt, strength, pack size, expiry, MRP, PTC, and generic alternatives at Arogya Pharmacy.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a href="#mainContent" class="skip-link">Skip to main content</a>
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="index.html" class="brand-block">
+          <div class="brand-icon" aria-hidden="true">Rx</div>
+          <div>
+            <p class="brand-title">Arogya Pharmacy</p>
+            <p class="brand-sub">UP FSDA Lic: UP/LKO/20/2024/0841</p>
+          </div>
+        </a>
+        <div class="header-meta">
+          <a href="prescription.html" class="btn btn-accent btn-sm">Upload Prescription</a>
+          <a href="cart.html" class="btn btn-outline btn-sm">Cart (<span data-cart-count>0</span>)</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="mainContent" class="main-content">
+    <div class="container">
+      <nav aria-label="Breadcrumb" style="margin-bottom:16px; font-size:var(--text-sm);">
+        <a href="index.html">← Back to Medicine Search</a>
+      </nav>
+
+      <div id="productContainer" class="card">
+        <p style="color:var(--text-muted);">Loading medicine details...</p>
+      </div>
+
+      <section id="alternativesSection" style="display:none;">
+        <h2 style="font-size:var(--text-xl); margin:0 0 12px;">Same-Category &amp; Generic Alternatives</h2>
+        <div id="alternativesGrid" class="products-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script>
+    (async () => {
+      PharmacyStore.updateCartBadge();
+      const params = new URLSearchParams(window.location.search);
+      const id = Number(params.get('id') || 1);
+      const catalog = await PharmacyStore.fetchCatalog();
+      const med = catalog.find((m) => Number(m.id) === id) || catalog[0];
+
+      if (!med) {
+        document.getElementById('productContainer').innerHTML = '<p>Medicine not found. <a href="index.html">Return to search</a>.</p>';
+        return;
+      }
+
+      document.title = `${med.brand_name} | Arogya Pharmacy`;
+      const savings = Math.max(0, med.mrp - med.ptc).toFixed(2);
+      const isOut = med.stock_status === 'Out of Stock';
+
+      document.getElementById('productContainer').innerHTML = `
+        <div class="grid-2" style="align-items:start;">
+          <div>
+            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+              <span class="badge ${med.rx_required ? 'badge-rx' : 'badge-otc'}">${med.rx_required ? 'Prescription Required (Rx)' : 'Over-the-Counter (OTC)'}</span>
+              <span class="${PharmacyApp.statusBadgeClass(med.stock_status)}">${med.stock_status}</span>
+              ${med.cold_chain ? '<span class="badge badge-otc">Cold-Chain (2°C–8°C)</span>' : ''}
+            </div>
+            <h1 style="margin:0 0 6px; font-size:var(--text-2xl);">${med.brand_name}</h1>
+            <p style="margin:0 0 12px; font-size:var(--text-lg); color:var(--color-text-muted);">Generic Salt: <strong>${med.generic_name}</strong></p>
+
+            <dl style="display:grid; grid-template-columns:repeat(2, 1fr); gap:10px; background:var(--color-surface-soft); padding:14px; border-radius:var(--radius-md); margin:0 0 16px;">
+              <div><dt style="font-size:var(--text-xs); color:var(--color-text-muted);">Strength</dt><dd style="margin:0; font-weight:600;">${med.strength}</dd></div>
+              <div><dt style="font-size:var(--text-xs); color:var(--color-text-muted);">Dosage Form</dt><dd style="margin:0; font-weight:600;">${med.dosage_form}</dd></div>
+              <div><dt style="font-size:var(--text-xs); color:var(--color-text-muted);">Pack Size</dt><dd style="margin:0; font-weight:600;">${med.pack_size}</dd></div>
+              <div><dt style="font-size:var(--text-xs); color:var(--color-text-muted);">Expiry Date</dt><dd style="margin:0; font-weight:600;">${med.expiry_date}</dd></div>
+              <div style="grid-column:span 2;"><dt style="font-size:var(--text-xs); color:var(--color-text-muted);">Manufacturer</dt><dd style="margin:0; font-weight:600;">${med.manufacturer}</dd></div>
+            </dl>
+          </div>
+
+          <div style="background:var(--color-surface-soft); padding:20px; border-radius:var(--radius-lg); border:1px solid var(--color-border);">
+            <div class="price-row" style="margin-bottom:6px;">
+              <span class="price-main" style="font-size:1.6rem;">${PharmacyApp.formatCurrency(med.ptc)}</span>
+              <span class="price-mrp">MRP ${PharmacyApp.formatCurrency(med.mrp)}</span>
+            </div>
+            <p style="margin:0 0 12px; font-size:var(--text-sm); color:var(--color-success); font-weight:600;">
+              Save ₹${savings} vs MRP · Pharmacy PTR: ${PharmacyApp.formatCurrency(med.ptr)}
+            </p>
+
+            ${med.rx_required ? `
+              <div class="alert alert-warn">
+                <strong>Prescription required:</strong> You can add this to your cart now and upload a doctor’s prescription before checkout.
+              </div>
+            ` : ''}
+
+            <div style="display:flex; gap:10px; align-items:center; margin-bottom:12px;">
+              <label for="qtySelect" style="font-weight:600;">Qty:</label>
+              <select id="qtySelect" class="select" style="width:90px;">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="5">5</option>
+              </select>
+              <button type="button" id="addToCartBtn" class="btn btn-primary" style="flex:1;" ${isOut ? 'disabled' : ''}>
+                ${isOut ? 'Currently Out of Stock' : 'Add to Cart'}
+              </button>
+            </div>
+            <a href="tel:+915224001234" class="btn btn-outline" style="width:100%;">Ask a Pharmacist (+91 522 400 1234)</a>
+          </div>
+        </div>
+
+        <hr style="border:none; border-top:1px solid var(--color-border); margin:24px 0;">
+
+        <h2 style="font-size:var(--text-xl); margin:0 0 12px;">Medicine Information (Plain Language)</h2>
+        <details class="accordion-item" open>
+          <summary>Uses &amp; What It Helps With</summary>
+          <div class="accordion-body">${med.uses}</div>
+        </details>
+        <details class="accordion-item">
+          <summary>How to Take (Dosage)</summary>
+          <div class="accordion-body">${med.dosage}</div>
+        </details>
+        <details class="accordion-item">
+          <summary>Common Side Effects</summary>
+          <div class="accordion-body">${med.side_effects}</div>
+        </details>
+        <details class="accordion-item">
+          <summary>Safety Warnings &amp; When to Consult a Doctor</summary>
+          <div class="accordion-body">
+            ${med.warnings}
+            <div style="margin-top:10px;">
+              <a href="tel:+915224001234" class="btn btn-outline btn-sm">Talk to a Pharmacist or Doctor</a>
+            </div>
+          </div>
+        </details>
+      `;
+
+      document.getElementById('addToCartBtn').addEventListener('click', () => {
+        const qty = Number(document.getElementById('qtySelect').value || 1);
+        PharmacyStore.addToCart(med, qty);
+        PharmacyApp.showToast(`Added ${qty} × ${med.brand_name} to cart.`);
+      });
+
+      const alts = catalog.filter((m) => m.category === med.category && Number(m.id) !== Number(med.id)).slice(0, 3);
+      if (alts.length) {
+        document.getElementById('alternativesSection').style.display = 'block';
+        document.getElementById('alternativesGrid').innerHTML = alts.map((a) => {
+          const diff = (med.ptc - a.ptc).toFixed(2);
+          const diffLabel = Number(diff) > 0 ? `₹${diff} cheaper` : Number(diff) < 0 ? `₹${Math.abs(Number(diff)).toFixed(2)} more` : 'Same price';
+          return `
+            <article class="product-card">
+              <div>
+                <strong><a href="product.html?id=${a.id}" style="color:var(--color-text);">${a.brand_name}</a></strong>
+                <p style="margin:4px 0; font-size:0.85rem; color:var(--color-text-muted);">${a.generic_name}</p>
+                <span class="badge badge-otc">${diffLabel}</span>
+              </div>
+              <div class="price-row">
+                <span class="price-main">${PharmacyApp.formatCurrency(a.ptc)}</span>
+                <span class="price-mrp">${PharmacyApp.formatCurrency(a.mrp)}</span>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+    })();
+  </script>
+</body>
+</html>
