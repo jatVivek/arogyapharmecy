@@ -101,14 +101,16 @@ window.PharmacyApp = (() => {
     const footerAddrEl = document.getElementById('footerAddress');
     if (footerAddrEl && profile.address) footerAddrEl.textContent = profile.address;
 
-    const heroTitleEl = document.getElementById('heroHeading');
-    if (heroTitleEl && profile.hero_title) heroTitleEl.textContent = profile.hero_title;
+    if (currentLang === 'en') {
+      const heroTitleEl = document.getElementById('heroHeading');
+      if (heroTitleEl && profile.hero_title) heroTitleEl.textContent = profile.hero_title;
 
-    const heroSubEl = document.getElementById('heroSubtext');
-    if (heroSubEl && profile.hero_sub) heroSubEl.textContent = profile.hero_sub;
+      const heroSubEl = document.getElementById('heroSubtext');
+      if (heroSubEl && profile.hero_sub) heroSubEl.textContent = profile.hero_sub;
 
-    const eyebrowEl = document.getElementById('heroEyebrowText');
-    if (eyebrowEl && profile.hero_eyebrow) eyebrowEl.textContent = profile.hero_eyebrow;
+      const eyebrowEl = document.getElementById('heroEyebrowText');
+      if (eyebrowEl && profile.hero_eyebrow) eyebrowEl.textContent = profile.hero_eyebrow;
+    }
 
     const waDigits = (profile.whatsapp_number || '915224001234').replace(/\D/g, '');
     document.querySelectorAll('a[href^="https://wa.me/"]').forEach((a) => {

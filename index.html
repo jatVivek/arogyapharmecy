@@ -37,16 +37,16 @@
           </div>
         </a>
         <div class="header-meta">
-          <a href="prescription.html" class="btn btn-accent btn-sm">Upload Prescription</a>
-          <a href="https://wa.me/915224001234?text=Hello%20Arogya%20Pharmacy%2C%20I%20want%20to%20order%20medicines." target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">WhatsApp Order</a>
+          <a href="prescription.html" class="btn btn-accent btn-sm" data-i18n="btn_upload_rx">Upload Prescription</a>
+          <a href="https://wa.me/915224001234?text=Hello%20Arogya%20Pharmacy%2C%20I%20want%20to%20order%20medicines." target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" data-i18n="btn_wa_order">WhatsApp Order</a>
           <button type="button" id="langToggleBtn" class="btn btn-outline btn-sm" aria-label="Switch Language">हिंदी</button>
         </div>
       </div>
       <nav class="nav-links" aria-label="Primary Navigation">
-        <a href="index.html" class="nav-link active">Home &amp; Search</a>
-        <a href="prescription.html" class="nav-link">Upload Prescription</a>
-        <a href="credentials.html" class="nav-link">Licences &amp; Pharmacists</a>
-        <a href="qr-standee.html" class="nav-link">QR Standee</a>
+        <a href="index.html" class="nav-link active" data-i18n="nav_home">Home &amp; Search</a>
+        <a href="prescription.html" class="nav-link" data-i18n="nav_prescription">Upload Prescription</a>
+        <a href="credentials.html" class="nav-link" data-i18n="nav_credentials">Licences &amp; Pharmacists</a>
+        <a href="qr-standee.html" class="nav-link" data-i18n="nav_standee">QR Standee</a>
       </nav>
     </div>
   </header>
@@ -59,22 +59,22 @@
           <div>
             <div class="duty-pill">
               <span class="pulse-dot" aria-hidden="true"></span>
-              <span id="heroEyebrowText">Pharmacist On Duty 24×7 · UP FSDA Verified</span>
+              <span id="heroEyebrowText" data-i18n="hero_eyebrow">Pharmacist On Duty 24×7 · UP FSDA Verified</span>
             </div>
-            <h1 id="heroHeading">Honest Medicine Pricing, Guided by Real Pharmacists</h1>
-            <p id="heroSubtext" style="max-width:54ch; margin:0 0 20px;">
+            <h1 id="heroHeading" data-i18n="hero_title">Honest Medicine Pricing, Guided by Real Pharmacists</h1>
+            <p id="heroSubtext" data-i18n="hero_sub" style="max-width:54ch; margin:0 0 20px;">
               Compare hospital PTC rates against MRP in real time, upload prescriptions in 30 seconds, and get 2-hour Lucknow delivery.
             </p>
 
             <div class="search-wrap" role="search">
               <label for="searchInput" class="sr-only">Search medicines by brand or generic salt</label>
-              <input type="search" id="searchInput" class="input pill-search" placeholder="Search brand (e.g. Dolo 650) or salt (e.g. Paracetamol)..." autocomplete="off" aria-autocomplete="list" aria-controls="autocompleteList">
+              <input type="search" id="searchInput" class="input pill-search" data-i18n-placeholder="search_placeholder" placeholder="Search brand (e.g. Dolo 650) or salt (e.g. Paracetamol)..." autocomplete="off" aria-autocomplete="list" aria-controls="autocompleteList">
               <div id="autocompleteList" class="autocomplete-list" role="listbox" aria-label="Search suggestions"></div>
             </div>
 
             <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:18px;">
-              <a href="prescription.html" class="btn btn-accent">Upload Prescription</a>
-              <a href="tel:+915224001234" class="btn btn-outline" style="background:rgba(255,255,255,0.14); color:#fff; border-color:rgba(255,255,255,0.35);">Call Duty Pharmacist</a>
+              <a href="prescription.html" class="btn btn-accent" data-i18n="btn_upload_rx">Upload Prescription</a>
+              <a href="tel:+915224001234" class="btn btn-outline" data-i18n="btn_call_pharmacist" style="background:rgba(255,255,255,0.14); color:#fff; border-color:rgba(255,255,255,0.35);">Call Duty Pharmacist</a>
             </div>
           </div>
 
@@ -90,42 +90,42 @@
       <!-- Refill Prompt -->
       <section class="alert alert-info" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; border-radius:16px;">
         <div>
-          <strong>Monthly refill due?</strong> Returning patients can re-upload a prescription in 30 seconds for priority pharmacist review.
+          <strong data-i18n="refill_title">Monthly refill due?</strong> <span data-i18n="refill_sub">Returning patients can re-upload a prescription in 30 seconds for priority pharmacist review.</span>
         </div>
-        <a href="prescription.html" class="btn btn-primary btn-sm">Refill Prescription</a>
+        <a href="prescription.html" class="btn btn-primary btn-sm" data-i18n="btn_refill">Refill Prescription</a>
       </section>
 
       <!-- Category Tiles with Crisp SVG Icons -->
       <section aria-labelledby="catHeading">
-        <h2 id="catHeading" style="font-size:var(--text-xl); margin:0 0 14px; letter-spacing:-0.02em;">Browse by Category</h2>
+        <h2 id="catHeading" data-i18n="cat_heading" style="font-size:var(--text-xl); margin:0 0 14px; letter-spacing:-0.02em;">Browse by Category</h2>
         <div class="category-tiles" role="group" aria-label="Medicine Categories">
           <button type="button" class="cat-tile active" data-tile="All">
             <span class="cat-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg></span>
-            All Medicines
+            <span data-i18n="cat_all">All Medicines</span>
           </button>
           <button type="button" class="cat-tile" data-tile="Rx">
             <span class="cat-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3h6l1 4H8l1-4z"/><rect x="5" y="7" width="14" height="14" rx="2"/><path d="M12 11v6M9 14h6"/></svg></span>
-            Prescription (Rx)
+            <span data-i18n="cat_rx">Prescription (Rx)</span>
           </button>
           <button type="button" class="cat-tile" data-tile="OTC">
             <span class="cat-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.5 20.5 3.5 13.5a4.95 4.95 0 1 1 7-7l7 7a4.95 4.95 0 1 1-7 7Z"/><path d="m8.5 8.5 7 7"/></svg></span>
-            OTC &amp; Everyday
+            <span data-i18n="cat_otc">OTC &amp; Everyday</span>
           </button>
           <button type="button" class="cat-tile" data-tile="Cardiac">
             <span class="cat-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>
-            Health Conditions
+            <span data-i18n="cat_cardiac">Health Conditions</span>
           </button>
           <button type="button" class="cat-tile" data-tile="Supplements">
             <span class="cat-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span>
-            Wellness
+            <span data-i18n="cat_wellness">Wellness</span>
           </button>
           <button type="button" class="cat-tile" data-tile="Pediatrics">
             <span class="cat-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a6 6 0 0 1 12 0v2"/></svg></span>
-            Baby Care
+            <span data-i18n="cat_baby">Baby Care</span>
           </button>
           <button type="button" class="cat-tile" data-tile="Emergency">
             <span class="cat-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
-            Devices &amp; ICU
+            <span data-i18n="cat_devices">Devices &amp; ICU</span>
           </button>
         </div>
       </section>
@@ -155,7 +155,7 @@
             </select>
             <label style="display:inline-flex; align-items:center; gap:8px; min-height:46px; padding:0 14px; border:1px solid var(--color-border); border-radius:var(--radius-md); background:#fff; cursor:pointer; box-shadow:var(--shadow-sm);">
               <input type="checkbox" id="inStockOnly">
-              <span>In Stock Only</span>
+              <span data-i18n="in_stock_only">In Stock Only</span>
             </label>
           </div>
         </div>
@@ -203,15 +203,15 @@
         </div>
       </div>
       <div class="footer-inner">
-        <span>Always consult a doctor or pharmacist before starting a new medicine.</span>
-        <strong>Built by RUSA TECH</strong>
+        <span data-i18n="footer_disclaimer">Always consult a doctor or pharmacist before starting a new medicine.</span>
+        <strong data-i18n="footer_built">Built by RUSA TECH</strong>
       </div>
     </div>
   </footer>
 
-  <script src="assets/js/i18n.js?v=4"></script>
-  <script src="assets/js/app.js?v=4"></script>
-  <script src="assets/js/store.js?v=4"></script>
+  <script src="assets/js/i18n.js?v=5"></script>
+  <script src="assets/js/app.js?v=5"></script>
+  <script src="assets/js/store.js?v=5"></script>
   <script>
     (async () => {
       PharmacyApp.initCommon();
