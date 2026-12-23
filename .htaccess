@@ -1,0 +1,18 @@
+# UP FSDA Hospital Pharmacy Portal - Security & Routing Rules
+Options -Indexes
+
+# Block direct browser access to sensitive files
+<FilesMatch "^(database\.sql|DEPLOY_HOSTINGER\.md|\.htaccess)$">
+    Require all denied
+</FilesMatch>
+
+<Files "config.php">
+    Require all denied
+</Files>
+
+# Security headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

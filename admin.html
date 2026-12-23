@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff Admin Portal | UP FSDA Hospital Pharmacy Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <div class="brand-block">
+          <div class="brand-icon" aria-hidden="true">Rx</div>
+          <div>
+            <p class="brand-title">Staff Admin Portal</p>
+            <p class="brand-sub">UP FSDA Circular FSDA/OC/2026-27/3208</p>
+          </div>
+        </div>
+        <div class="header-meta">
+          <a href="index.html" class="btn btn-outline btn-sm">Public Directory</a>
+          <button type="button" id="logoutBtn" class="btn btn-danger btn-sm" style="display:none;">Logout</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      <!-- Login Section -->
+      <section id="loginSection" class="card" style="max-width:440px; margin:32px auto;">
+        <h1 style="margin-top:0; font-size:1.35rem;">Staff Login</h1>
+        <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:16px;">
+          Demo credentials: <code>admin</code> / <code>fsda2026</code>
+        </p>
+        <form id="loginForm" style="display:grid; gap:12px;">
+          <div>
+            <label for="loginUsername" style="display:block; font-weight:600; margin-bottom:4px;">Username</label>
+            <input type="text" id="loginUsername" class="input" required autocomplete="username">
+          </div>
+          <div>
+            <label for="loginPassword" style="display:block; font-weight:600; margin-bottom:4px;">Password</label>
+            <input type="password" id="loginPassword" class="input" required autocomplete="current-password">
+          </div>
+          <button type="submit" class="btn btn-primary">Sign In</button>
+        </form>
+      </section>
+
+      <!-- Admin Dashboard -->
+      <section id="dashboardSection" style="display:none;">
+        <div class="stats-strip">
+          <div class="stat-box">
+            <div class="stat-label">Total Medicines</div>
+            <div class="stat-value" id="statTotal">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">In Stock</div>
+            <div class="stat-value" id="statInStock">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Low / Out of Stock</div>
+            <div class="stat-value" id="statLowOut">0</div>
+          </div>
+        </div>
+
+        <div class="chips-row" role="tablist">
+          <button type="button" class="chip active" id="tabMedicinesBtn">Manage Medicines</button>
+          <button type="button" class="chip" id="tabCsvBtn">Bulk CSV Upload</button>
+          <button type="button" class="chip" id="tabAuditBtn">Audit Logs</button>
+        </div>
+
+        <!-- Tab 1: Medicines CRUD -->
+        <div id="tabMedicines">
+          <div class="card">
+            <h2 id="formTitle" style="margin-top:0; font-size:1.1rem;">Add Medicine</h2>
+            <form id="medicineForm" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:12px;">
+              <input type="hidden" id="medId">
+              <input type="text" id="medBrand" class="input" placeholder="Brand Name *" required>
+              <input type="text" id="medGeneric" class="input" placeholder="Generic / Salt *" required>
+              <input type="text" id="medMfg" class="input" placeholder="Manufacturer *" required>
+              <input type="text" id="medCategory" class="input" placeholder="Category (e.g. Antibiotics) *" required>
+              <input type="number" step="0.01" min="0" id="medPtr" class="input" placeholder="PTR (₹) *" required>
+              <input type="number" step="0.01" min="0" id="medPtc" class="input" placeholder="PTC (₹) *" required>
+              <input type="number" step="0.01" min="0" id="medMrp" class="input" placeholder="MRP (₹) *" required>
+              <select id="medStatus" class="select">
+                <option value="In Stock">In Stock</option>
+                <option value="Low Stock">Low Stock</option>
+                <option value="Out of Stock">Out of Stock</option>
+              </select>
+              <div style="display:flex; gap:8px;">
+                <button type="submit" class="btn btn-primary" id="saveMedBtn">Save Medicine</button>
+                <button type="button" class="btn btn-outline" id="cancelEditBtn" style="display:none;">Cancel</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Brand</th>
+                  <th>Generic / Salt</th>
+                  <th>PTR</th>
+                  <th>PTC</th>
+                  <th>MRP</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminMedTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 2: Bulk CSV Upload -->
+        <div id="tabCsv" class="card" style="display:none;">
+          <h2 style="margin-top:0; font-size:1.1rem;">Bulk CSV Upload</h2>
+          <p style="font-size:0.9rem; color:var(--text-muted);">
+            Columns: <code>brand_name,generic_name,manufacturer,category,ptr,ptc,mrp,stock_status</code>
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:14px;">
+            <button type="button" id="downloadSampleCsvBtn" class="btn btn-outline">Download Sample CSV</button>
+          </div>
+          <form id="csvForm" style="display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
+            <input type="file" id="csvFileInput" accept=".csv" required>
+            <button type="submit" class="btn btn-primary">Upload &amp; Import CSV</button>
+          </form>
+        </div>
+
+        <!-- Tab 3: Audit Logs -->
+        <div id="tabAudit" class="table-wrap" style="display:none;">
+          <table>
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>User</th>
+                <th>Action</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody id="auditTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="assets/js/app.js"></script>
+  <script>
+    (() => {
+      const loginSection = document.getElementById('loginSection');
+      const dashboardSection = document.getElementById('dashboardSection');
+      const logoutBtn = document.getElementById('logoutBtn');
+
+      const tabBtns = {
+        med: document.getElementById('tabMedicinesBtn'),
+        csv: document.getElementById('tabCsvBtn'),
+        audit: document.getElementById('tabAuditBtn'),
+      };
+      const tabPanels = {
+        med: document.getElementById('tabMedicines'),
+        csv: document.getElementById('tabCsv'),
+        audit: document.getElementById('tabAudit'),
+      };
+
+      function switchTab(active) {
+        Object.keys(tabBtns).forEach((k) => {
+          tabBtns[k].classList.toggle('active', k === active);
+          tabPanels[k].style.display = k === active ? 'block' : 'none';
+        });
+        if (active === 'audit') loadAuditLogs();
+      }
+
+      tabBtns.med.addEventListener('click', () => switchTab('med'));
+      tabBtns.csv.addEventListener('click', () => switchTab('csv'));
+      tabBtns.audit.addEventListener('click', () => switchTab('audit'));
+
+      async function checkAuth() {
+        try {
+          const data = await PharmacyApp.apiFetch('api/auth.php');
+          if (data.authenticated) {
+            showDashboard();
+          } else {
+            showLogin();
+          }
+        } catch {
+          showLogin();
+        }
+      }
+
+      function showLogin() {
+        loginSection.style.display = 'block';
+        dashboardSection.style.display = 'none';
+        logoutBtn.style.display = 'none';
+      }
+
+      function showDashboard() {
+        loginSection.style.display = 'none';
+        dashboardSection.style.display = 'block';
+        logoutBtn.style.display = 'inline-flex';
+        loadMedicines();
+      }
+
+      document.getElementById('loginForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        try {
+          await PharmacyApp.apiFetch('api/auth.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              username: document.getElementById('loginUsername').value.trim(),
+              password: document.getElementById('loginPassword').value,
+            }),
+          });
+          PharmacyApp.showToast('Logged in successfully.');
+          showDashboard();
+        } catch (err) {
+          PharmacyApp.showToast(err.message, true);
+        }
+      });
+
+      logoutBtn.addEventListener('click', async () => {
+        await PharmacyApp.apiFetch('api/auth.php?action=logout', { method: 'POST' });
+        PharmacyApp.showToast('Logged out.');
+        showLogin();
+      });
+
+      async function loadMedicines() {
+        try {
+          const data = await PharmacyApp.apiFetch('api/medicines.php');
+          const items = data.medicines || [];
+          document.getElementById('statTotal').textContent = items.length;
+          const inStock = items.filter((m) => m.stock_status === 'In Stock').length;
+          document.getElementById('statInStock').textContent = inStock;
+          document.getElementById('statLowOut').textContent = items.length - inStock;
+
+          const tbody = document.getElementById('adminMedTableBody');
+          tbody.innerHTML = items.map((m) => `
+            <tr>
+              <td><strong>${m.brand_name}</strong><br><small style="color:var(--text-muted)">${m.manufacturer} · ${m.category}</small></td>
+              <td>${m.generic_name}</td>
+              <td class="price-num">${PharmacyApp.formatCurrency(m.ptr)}</td>
+              <td class="price-num">${PharmacyApp.formatCurrency(m.ptc)}</td>
+              <td class="price-num">${PharmacyApp.formatCurrency(m.mrp)}</td>
+              <td><span class="${PharmacyApp.statusBadgeClass(m.stock_status)}">${m.stock_status}</span></td>
+              <td style="white-space:nowrap;">
+                <button type="button" class="btn btn-outline btn-sm" onclick='editMed(${JSON.stringify(m)})'>Edit</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="deleteMed(${m.id})">Delete</button>
+              </td>
+            </tr>
+          `).join('');
+        } catch (err) {
+          PharmacyApp.showToast(err.message, true);
+        }
+      }
+
+      window.editMed = (m) => {
+        document.getElementById('formTitle').textContent = 'Edit Medicine #' + m.id;
+        document.getElementById('medId').value = m.id;
+        document.getElementById('medBrand').value = m.brand_name;
+        document.getElementById('medGeneric').value = m.generic_name;
+        document.getElementById('medMfg').value = m.manufacturer;
+        document.getElementById('medCategory').value = m.category;
+        document.getElementById('medPtr').value = m.ptr;
+        document.getElementById('medPtc').value = m.ptc;
+        document.getElementById('medMrp').value = m.mrp;
+        document.getElementById('medStatus').value = m.stock_status;
+        document.getElementById('cancelEditBtn').style.display = 'inline-flex';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      function resetForm() {
+        document.getElementById('formTitle').textContent = 'Add Medicine';
+        document.getElementById('medicineForm').reset();
+        document.getElementById('medId').value = '';
+        document.getElementById('cancelEditBtn').style.display = 'none';
+      }
+
+      document.getElementById('cancelEditBtn').addEventListener('click', resetForm);
+
+      document.getElementById('medicineForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const id = document.getElementById('medId').value;
+        const payload = {
+          id: id ? Number(id) : undefined,
+          brand_name: document.getElementById('medBrand').value.trim(),
+          generic_name: document.getElementById('medGeneric').value.trim(),
+          manufacturer: document.getElementById('medMfg').value.trim(),
+          category: document.getElementById('medCategory').value.trim(),
+          ptr: Number(document.getElementById('medPtr').value),
+          ptc: Number(document.getElementById('medPtc').value),
+          mrp: Number(document.getElementById('medMrp').value),
+          stock_status: document.getElementById('medStatus').value,
+        };
+
+        try {
+          await PharmacyApp.apiFetch('api/medicines.php', {
+            method: id ? 'PUT' : 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          PharmacyApp.showToast(id ? 'Medicine updated.' : 'Medicine added.');
+          resetForm();
+          loadMedicines();
+        } catch (err) {
+          PharmacyApp.showToast(err.message, true);
+        }
+      });
+
+      window.deleteMed = async (id) => {
+        if (!confirm('Delete this medicine?')) return;
+        try {
+          await PharmacyApp.apiFetch('api/medicines.php?id=' + id, { method: 'DELETE' });
+          PharmacyApp.showToast('Medicine deleted.');
+          loadMedicines();
+        } catch (err) {
+          PharmacyApp.showToast(err.message, true);
+        }
+      };
+
+      document.getElementById('downloadSampleCsvBtn').addEventListener('click', () => {
+        const csv = [
+          'brand_name,generic_name,manufacturer,category,ptr,ptc,mrp,stock_status',
+          'Crocin 650,Paracetamol 650mg,GSK,Analgesics,18.50,22.20,30.00,In Stock',
+          'Taxim-O 200,Cefixime 200mg,Alkem,Antibiotics,78.00,93.60,115.00,Low Stock'
+        ].join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'sample_medicines.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById('csvForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const file = document.getElementById('csvFileInput').files[0];
+        if (!file) return;
+        const fd = new FormData();
+        fd.append('csv_file', file);
+        try {
+          const res = await PharmacyApp.apiFetch('api/upload-csv.php', { method: 'POST', body: fd });
+          PharmacyApp.showToast(res.message);
+          e.target.reset();
+          loadMedicines();
+        } catch (err) {
+          PharmacyApp.showToast(err.message, true);
+        }
+      });
+
+      async function loadAuditLogs() {
+        try {
+          const data = await PharmacyApp.apiFetch('api/audit-logs.php');
+          const tbody = document.getElementById('auditTableBody');
+          tbody.innerHTML = (data.logs || []).map((l) => `
+            <tr>
+              <td style="white-space:nowrap;">${PharmacyApp.formatDateTime(l.created_at)}</td>
+              <td><strong>${l.username}</strong></td>
+              <td><span class="status-badge status-in">${l.action_type}</span></td>
+              <td>${l.description}</td>
+            </tr>
+          `).join('');
+        } catch (err) {
+          PharmacyApp.showToast(err.message, true);
+        }
+      }
+
+      checkAuth();
+    })();
+  </script>
+</body>
+</html>

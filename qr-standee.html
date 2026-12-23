@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A5 Counter QR Standee | UP FSDA Hospital Pharmacy Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <header class="site-header no-print">
+    <div class="container">
+      <div class="header-inner">
+        <div class="brand-block">
+          <div class="brand-icon" aria-hidden="true">Rx</div>
+          <div>
+            <p class="brand-title" id="headerPharmacyName">Arogya Multispeciality Hospital Pharmacy</p>
+            <p class="brand-sub">UP FSDA Circular FSDA/OC/2026-27/3208</p>
+          </div>
+        </div>
+        <div class="header-meta">
+          <span class="badge-247" data-i18n="badge_247">24×7 Open</span>
+          <span class="pill-updated">
+            <span data-i18n="last_updated">Last Stock Updated:</span>&nbsp;<strong id="lastUpdatedValue">—</strong>
+          </span>
+          <button type="button" id="langToggleBtn" class="btn btn-outline btn-sm">हिंदी</button>
+        </div>
+      </div>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link" data-i18n="nav_directory">Medicine Directory</a>
+        <a href="credentials.html" class="nav-link" data-i18n="nav_credentials">Licences &amp; Pharmacists</a>
+        <a href="qr-standee.html" class="nav-link active" data-i18n="nav_standee">QR Standee</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      <div class="no-print" style="text-align:center; margin-bottom:16px;">
+        <button type="button" class="btn btn-primary" onclick="window.print()" data-i18n="btn_print">Print / Save as A5 PDF</button>
+      </div>
+
+      <section class="standee-sheet" aria-label="Printable A5 Counter QR Standee">
+        <div class="badge-247" style="margin-bottom:10px;">24×7 Hospital Pharmacy</div>
+        <h1 id="standeePharmacyName" style="margin:0 0 6px; font-size:1.35rem; color:var(--primary);">Arogya Multispeciality Hospital Pharmacy</h1>
+        <p id="standeeAddress" style="margin:0 0 14px; font-size:0.88rem; color:var(--text-muted);">Sector 12, Gomti Nagar, Lucknow, Uttar Pradesh – 226010</p>
+
+        <h2 style="margin:0 0 6px; font-size:1.1rem;" data-i18n="standee_title">Scan for Live Medicine Rates (PTR / PTC / MRP)</h2>
+        <p style="margin:0; font-size:0.85rem; color:var(--text-muted);" data-i18n="standee_sub">UP FSDA Circular FSDA/OC/2026-27/3208 Compliant Public Portal</p>
+
+        <div class="qr-box">
+          <div id="qrcode"></div>
+        </div>
+
+        <p id="standeeUrl" style="font-size:0.82rem; word-break:break-all; color:var(--text-muted); margin:0 0 12px;"></p>
+        <div style="border-top:1px dashed var(--border); padding-top:10px; font-size:0.8rem; color:var(--text-muted);">
+          DPCO 2013 / NPPA &amp; UP FSDA Compliant · Zero Login Required
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer no-print">
+    <div class="container footer-inner">
+      <span data-i18n="footer_compliance">Compliant with UP FSDA Circular FSDA/OC/2026-27/3208 &amp; DPCO 2013 / NPPA Guidelines.</span>
+      <div style="display:flex; gap:16px; align-items:center;">
+        <a href="admin.html" data-i18n="nav_staff">Staff Portal</a>
+        <strong data-i18n="footer_built">Built by RUSA TECH</strong>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    (async () => {
+      PharmacyApp.initCommon();
+      const targetUrl = new URL('index.html', window.location.href).href;
+      document.getElementById('standeeUrl').textContent = targetUrl;
+
+      if (window.QRCode) {
+        new QRCode(document.getElementById('qrcode'), {
+          text: targetUrl,
+          width: 190,
+          height: 190,
+          colorDark: '#0f172a',
+          colorLight: '#ffffff',
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      }
+
+      const profile = await PharmacyApp.loadHeaderProfile();
+      if (profile) {
+        document.getElementById('standeePharmacyName').textContent = profile.name;
+        document.getElementById('standeeAddress').textContent = profile.address;
+      }
+    })();
+  </script>
+</body>
+</html>

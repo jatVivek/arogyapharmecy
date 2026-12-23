@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medicine Directory | UP FSDA Hospital Pharmacy Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <div class="brand-block">
+          <div class="brand-icon" aria-hidden="true">Rx</div>
+          <div>
+            <p class="brand-title" id="headerPharmacyName">Arogya Multispeciality Hospital Pharmacy</p>
+            <p class="brand-sub">UP FSDA Circular FSDA/OC/2026-27/3208</p>
+          </div>
+        </div>
+        <div class="header-meta">
+          <span class="badge-247" data-i18n="badge_247">24×7 Open</span>
+          <span class="pill-updated">
+            <span data-i18n="last_updated">Last Stock Updated:</span>&nbsp;<strong id="lastUpdatedValue">—</strong>
+          </span>
+          <button type="button" id="langToggleBtn" class="btn btn-outline btn-sm" aria-label="Switch Language">हिंदी</button>
+        </div>
+      </div>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link active" data-i18n="nav_directory">Medicine Directory</a>
+        <a href="credentials.html" class="nav-link" data-i18n="nav_credentials">Licences &amp; Pharmacists</a>
+        <a href="qr-standee.html" class="nav-link" data-i18n="nav_standee">QR Standee</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+      <section class="hero-banner">
+        <h1 data-i18n="hero_title">Transparent PTR / PTC &amp; MRP Medicine Directory</h1>
+        <p data-i18n="hero_sub">Compliant with UP FSDA Circular FSDA/OC/2026-27/3208 &amp; DPCO 2013 / NPPA Guidelines. No login required.</p>
+      </section>
+
+      <section class="card" aria-label="Search and Filter Medicines">
+        <div class="controls-grid">
+          <input type="search" id="searchInput" class="input" data-i18n-placeholder="search_placeholder" placeholder="Search by Brand Name, Generic/Salt, or Manufacturer..." aria-label="Search medicines">
+          <label class="toggle-label">
+            <input type="checkbox" id="inStockToggle">
+            <span data-i18n="in_stock_only">In Stock Only</span>
+          </label>
+        </div>
+        <div class="chips-row" id="categoryChips" role="group" aria-label="Filter by Category"></div>
+      </section>
+
+      <div class="table-wrap responsive-hide">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="col_brand">Brand Name</th>
+              <th data-i18n="col_generic">Generic / Salt</th>
+              <th data-i18n="col_mfg">Manufacturer</th>
+              <th data-i18n="col_ptr">PTR (Buy)</th>
+              <th data-i18n="col_ptc">PTC (Sell)</th>
+              <th data-i18n="col_mrp">MRP</th>
+              <th data-i18n="col_status">Stock Status</th>
+            </tr>
+          </thead>
+          <tbody id="medicineTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="mobile-cards" id="medicineMobileCards"></div>
+      <p id="emptyState" class="card" style="display:none; text-align:center; color:var(--text-muted);" data-i18n="no_results">No medicines match your search.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer_compliance">Compliant with UP FSDA Circular FSDA/OC/2026-27/3208 &amp; DPCO 2013 / NPPA Guidelines.</span>
+      <div style="display:flex; gap:16px; align-items:center;">
+        <a href="admin.html" data-i18n="nav_staff">Staff Portal</a>
+        <strong data-i18n="footer_built">Built by RUSA TECH</strong>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+    (() => {
+      const searchInput = document.getElementById('searchInput');
+      const inStockToggle = document.getElementById('inStockToggle');
+      const categoryChips = document.getElementById('categoryChips');
+      const tableBody = document.getElementById('medicineTableBody');
+      const mobileCards = document.getElementById('medicineMobileCards');
+      const emptyState = document.getElementById('emptyState');
+
+      let activeCategory = 'All';
+      let categoriesLoaded = false;
+      let debounceTimer = null;
+
+      function renderChips(categories) {
+        if (categoriesLoaded) return;
+        categoriesLoaded = true;
+        const allList = ['All', ...categories];
+        categoryChips.innerHTML = '';
+        allList.forEach((cat) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'chip' + (cat === activeCategory ? ' active' : '');
+          btn.textContent = cat === 'All' ? PharmacyApp.t('cat_all') : cat;
+          if (cat === 'All') btn.setAttribute('data-i18n', 'cat_all');
+          btn.addEventListener('click', () => {
+            activeCategory = cat;
+            categoryChips.querySelectorAll('.chip').forEach((c) => c.classList.remove('active'));
+            btn.classList.add('active');
+            fetchMedicines();
+          });
+          categoryChips.appendChild(btn);
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderMedicines(items) {
+        if (!items.length) {
+          tableBody.innerHTML = '';
+          mobileCards.innerHTML = '';
+          emptyState.style.display = 'block';
+          return;
+        }
+        emptyState.style.display = 'none';
+
+        tableBody.innerHTML = items.map((m) => `
+          <tr>
+            <td><strong>${escapeHtml(m.brand_name)}</strong><br><small style="color:var(--text-muted)">${escapeHtml(m.category)}</small></td>
+            <td>${escapeHtml(m.generic_name)}</td>
+            <td>${escapeHtml(m.manufacturer)}</td>
+            <td class="price-num">${PharmacyApp.formatCurrency(m.ptr)}</td>
+            <td class="price-num">${PharmacyApp.formatCurrency(m.ptc)}</td>
+            <td class="price-num">${PharmacyApp.formatCurrency(m.mrp)}</td>
+            <td><span class="${PharmacyApp.statusBadgeClass(m.stock_status)}">${escapeHtml(m.stock_status)}</span></td>
+          </tr>
+        `).join('');
+
+        mobileCards.innerHTML = items.map((m) => `
+          <article class="med-card">
+            <div class="med-card-top">
+              <div>
+                <strong>${escapeHtml(m.brand_name)}</strong>
+                <div style="font-size:0.84rem; color:var(--text-muted);">${escapeHtml(m.generic_name)}</div>
+                <div style="font-size:0.8rem; color:var(--text-muted);">${escapeHtml(m.manufacturer)} · ${escapeHtml(m.category)}</div>
+              </div>
+              <span class="${PharmacyApp.statusBadgeClass(m.stock_status)}">${escapeHtml(m.stock_status)}</span>
+            </div>
+            <div class="med-card-prices">
+              <div><small style="color:var(--text-muted)">PTR</small><div class="price-num">${PharmacyApp.formatCurrency(m.ptr)}</div></div>
+              <div><small style="color:var(--text-muted)">PTC</small><div class="price-num">${PharmacyApp.formatCurrency(m.ptc)}</div></div>
+              <div><small style="color:var(--text-muted)">MRP</small><div class="price-num">${PharmacyApp.formatCurrency(m.mrp)}</div></div>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      async function fetchMedicines() {
+        const params = new URLSearchParams();
+        if (searchInput.value.trim()) params.set('q', searchInput.value.trim());
+        if (activeCategory !== 'All') params.set('category', activeCategory);
+        if (inStockToggle.checked) params.set('in_stock', '1');
+
+        try {
+          const data = await PharmacyApp.apiFetch('api/medicines.php?' + params.toString());
+          renderChips(data.categories || []);
+          renderMedicines(data.medicines || []);
+        } catch (err) {
+          PharmacyApp.showToast(err.message, true);
+        }
+      }
+
+      searchInput.addEventListener('input', () => {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(fetchMedicines, 220);
+      });
+      inStockToggle.addEventListener('change', fetchMedicines);
+
+      PharmacyApp.initCommon();
+      fetchMedicines();
+    })();
+  </script>
+</body>
+</html>
