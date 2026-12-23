@@ -58,9 +58,9 @@ CREATE TABLE IF NOT EXISTS `audit_logs` (
 -- Seed Pharmacy Profile
 INSERT INTO `pharmacy_profile` (`id`, `name`, `address`, `phone`, `maps_url`, `licences_json`, `pharmacists_json`, `last_updated`) VALUES
 (1,
- 'Arogya Multispeciality Hospital Pharmacy (24×7 In-Patient & Retail)',
+ 'SHREE SHYAM PHARMACY',
  'Sector 12, Gomti Nagar, Lucknow, Uttar Pradesh – 226010',
- '+91 522 400 1234',
+ '+91 9129042524',
  'https://maps.google.com/?q=Sector+12+Gomti+Nagar+Lucknow+226010',
  '[
    {"form": "Form 20 (Retail Drug Licence)", "number": "UP/LKO/20/2024/0841", "valid_till": "2029-12-31", "status": "Active"},

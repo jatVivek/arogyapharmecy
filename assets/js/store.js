@@ -1,16 +1,16 @@
 // Arogya Pharmacy — Catalog, Prescription State & Direct WhatsApp Ordering
 window.PharmacyStore = (() => {
-  const OWNER_WHATSAPP = '915224001234';
+  const OWNER_WHATSAPP = '919129042524';
   const RX_KEY = 'arogya_prescriptions_v1';
   const DEMO_MEDS_KEY = 'arogya_demo_medicines_v1';
   const DEMO_AUDIT_KEY = 'arogya_demo_audit_v1';
   const CMS_PROFILE_KEY = 'arogya_cms_profile_v1';
 
   const DEFAULT_PROFILE = {
-    name: 'Arogya Multispeciality Hospital Pharmacy',
+    name: 'SHREE SHYAM PHARMACY',
     address: 'Sector 12, Gomti Nagar, Lucknow, Uttar Pradesh – 226010',
-    phone: '+91 522 400 1234',
-    whatsapp_number: '915224001234',
+    phone: '+91 9129042524',
+    whatsapp_number: '919129042524',
     maps_url: 'https://maps.google.com/?q=Sector+12+Gomti+Nagar+Lucknow+226010',
     theme_color: '#0f766e',
     hero_eyebrow: 'Pharmacist On Duty 24×7 · UP FSDA Verified',
