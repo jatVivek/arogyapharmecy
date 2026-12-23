@@ -723,3 +723,64 @@ tr:last-child td {
   border-color: var(--primary);
   outline: none;
 }
+
+/* Dribbble-Inspired Modern Online Pharmacy Split Hero & Bento Cards */
+.hero-split {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 24px;
+  align-items: center;
+  background: linear-gradient(135deg, #006c48 0%, #00875a 55%, #0d9488 100%);
+  color: #fff;
+  border-radius: 20px;
+  padding: 32px 28px;
+  margin-bottom: 24px;
+  box-shadow: 0 12px 32px rgba(0, 135, 90, 0.16);
+}
+
+@media (max-width: 820px) {
+  .hero-split {
+    grid-template-columns: 1fr;
+    padding: 24px 20px;
+  }
+}
+
+.hero-split h1 {
+  margin: 0 0 10px;
+  font-size: clamp(1.5rem, 2.5vw, 2.05rem);
+  line-height: 1.25;
+}
+
+.hero-split p {
+  margin: 0;
+  opacity: 0.94;
+  font-size: 0.98rem;
+}
+
+.hero-bento {
+  background: rgba(255, 255, 255, 0.13);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 16px;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.bento-stat {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.bento-stat strong {
+  display: block;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+.bento-stat span {
+  font-size: 0.78rem;
+  opacity: 0.9;
+}
