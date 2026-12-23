@@ -73,6 +73,7 @@
         <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px;" role="tablist">
           <button type="button" class="btn btn-primary btn-sm" id="tabMedicinesBtn">Manage Medicines</button>
           <button type="button" class="btn btn-outline btn-sm" id="tabCsvBtn">Bulk CSV Upload</button>
+          <button type="button" class="btn btn-outline btn-sm" id="tabBusinessBtn">Business &amp; CMS Setup</button>
           <button type="button" class="btn btn-outline btn-sm" id="tabAuditBtn">Audit Logs</button>
         </div>
 
@@ -134,7 +135,92 @@
           </form>
         </div>
 
-        <!-- Tab 3: Audit Logs -->
+        <!-- Tab 3: Business Details & Multi-Pharmacy CMS -->
+        <div id="tabBusiness" class="card" style="display:none;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-bottom:16px;">
+            <div>
+              <h2 style="margin:0; font-size:1.15rem;">Business Details &amp; Multi-Pharmacy CMS</h2>
+              <p style="margin:4px 0 0; font-size:0.88rem; color:var(--color-text-muted);">
+                Customize pharmacy branding, owner WhatsApp number, hero copy, licences, or export/import config for a new pharmacy.
+              </p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" id="exportConfigBtn" class="btn btn-outline btn-sm">Export Config JSON</button>
+              <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+                Import Config JSON
+                <input type="file" id="importConfigInput" accept=".json" style="display:none;">
+              </label>
+              <button type="button" id="resetConfigBtn" class="btn btn-outline btn-sm">Reset Default</button>
+            </div>
+          </div>
+
+          <form id="businessForm" style="display:grid; gap:14px;">
+            <div class="grid-2">
+              <div>
+                <label for="bizName" style="display:block; font-weight:600; margin-bottom:4px;">Pharmacy Name *</label>
+                <input type="text" id="bizName" class="input" required>
+              </div>
+              <div>
+                <label for="bizWhatsapp" style="display:block; font-weight:600; margin-bottom:4px;">Owner WhatsApp Number (with country code, e.g. 915224001234) *</label>
+                <input type="text" id="bizWhatsapp" class="input" required>
+              </div>
+              <div>
+                <label for="bizPhone" style="display:block; font-weight:600; margin-bottom:4px;">Display Phone Number *</label>
+                <input type="text" id="bizPhone" class="input" required>
+              </div>
+              <div>
+                <label for="bizThemeColor" style="display:block; font-weight:600; margin-bottom:4px;">Brand Primary Color</label>
+                <input type="color" id="bizThemeColor" class="input" style="padding:4px; height:46px;" value="#0f766e">
+              </div>
+            </div>
+
+            <div>
+              <label for="bizAddress" style="display:block; font-weight:600; margin-bottom:4px;">Full Premises Address *</label>
+              <input type="text" id="bizAddress" class="input" required>
+            </div>
+
+            <div>
+              <label for="bizMapsUrl" style="display:block; font-weight:600; margin-bottom:4px;">Google Maps Link</label>
+              <input type="url" id="bizMapsUrl" class="input">
+            </div>
+
+            <hr style="border:none; border-top:1px solid var(--color-border); margin:4px 0;">
+            <h3 style="margin:0; font-size:1rem;">Homepage CMS Content</h3>
+
+            <div class="grid-2">
+              <div>
+                <label for="cmsEyebrow" style="display:block; font-weight:600; margin-bottom:4px;">Hero Eyebrow Badge</label>
+                <input type="text" id="cmsEyebrow" class="input">
+              </div>
+              <div>
+                <label for="cmsHeroTitle" style="display:block; font-weight:600; margin-bottom:4px;">Hero Headline (H1)</label>
+                <input type="text" id="cmsHeroTitle" class="input">
+              </div>
+            </div>
+
+            <div>
+              <label for="cmsHeroSub" style="display:block; font-weight:600; margin-bottom:4px;">Hero Subheadline</label>
+              <textarea id="cmsHeroSub" class="textarea" rows="2"></textarea>
+            </div>
+
+            <div class="grid-2">
+              <div>
+                <label for="bizLicencesJson" style="display:block; font-weight:600; margin-bottom:4px;">Drug Licences (JSON)</label>
+                <textarea id="bizLicencesJson" class="textarea" rows="5" style="font-family:monospace; font-size:0.85rem;"></textarea>
+              </div>
+              <div>
+                <label for="bizPharmacistsJson" style="display:block; font-weight:600; margin-bottom:4px;">Pharmacist Roster (JSON)</label>
+                <textarea id="bizPharmacistsJson" class="textarea" rows="5" style="font-family:monospace; font-size:0.85rem;"></textarea>
+              </div>
+            </div>
+
+            <div>
+              <button type="submit" class="btn btn-primary">Save Business &amp; CMS Settings</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Tab 4: Audit Logs -->
         <div id="tabAudit" class="table-wrap" style="display:none;">
           <table>
             <thead>
@@ -167,11 +253,13 @@
       const tabBtns = {
         med: document.getElementById('tabMedicinesBtn'),
         csv: document.getElementById('tabCsvBtn'),
+        biz: document.getElementById('tabBusinessBtn'),
         audit: document.getElementById('tabAuditBtn'),
       };
       const tabPanels = {
         med: document.getElementById('tabMedicines'),
         csv: document.getElementById('tabCsv'),
+        biz: document.getElementById('tabBusiness'),
         audit: document.getElementById('tabAudit'),
       };
 
@@ -185,11 +273,13 @@
           tabBtns[k].className = k === active ? 'btn btn-primary btn-sm' : 'btn btn-outline btn-sm';
           tabPanels[k].style.display = k === active ? 'block' : 'none';
         });
+        if (active === 'biz') loadBusinessSettings();
         if (active === 'audit') loadAuditLogs();
       }
 
       tabBtns.med.addEventListener('click', () => switchTab('med'));
       tabBtns.csv.addEventListener('click', () => switchTab('csv'));
+      tabBtns.biz.addEventListener('click', () => switchTab('biz'));
       tabBtns.audit.addEventListener('click', () => switchTab('audit'));
 
       async function checkAuth() {
@@ -455,6 +545,101 @@
         PharmacyApp.showToast(`CSV import complete: ${added} medicines added.`);
         e.target.reset();
         loadMedicines();
+      });
+
+      async function loadBusinessSettings() {
+        const p = PharmacyStore.getBusinessProfile();
+        document.getElementById('bizName').value = p.name || '';
+        document.getElementById('bizWhatsapp').value = p.whatsapp_number || '';
+        document.getElementById('bizPhone').value = p.phone || '';
+        document.getElementById('bizThemeColor').value = p.theme_color || '#0f766e';
+        document.getElementById('bizAddress').value = p.address || '';
+        document.getElementById('bizMapsUrl').value = p.maps_url || '';
+        document.getElementById('cmsEyebrow').value = p.hero_eyebrow || '';
+        document.getElementById('cmsHeroTitle').value = p.hero_title || '';
+        document.getElementById('cmsHeroSub').value = p.hero_sub || '';
+        document.getElementById('bizLicencesJson').value = JSON.stringify(p.licences || [], null, 2);
+        document.getElementById('bizPharmacistsJson').value = JSON.stringify(p.pharmacists || [], null, 2);
+      }
+
+      document.getElementById('businessForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        let licences = [], pharmacists = [];
+        try {
+          licences = JSON.parse(document.getElementById('bizLicencesJson').value || '[]');
+          pharmacists = JSON.parse(document.getElementById('bizPharmacistsJson').value || '[]');
+        } catch {
+          PharmacyApp.showToast('Invalid JSON in Licences or Pharmacists field.', true);
+          return;
+        }
+
+        const updated = {
+          name: document.getElementById('bizName').value.trim(),
+          whatsapp_number: document.getElementById('bizWhatsapp').value.replace(/\D/g, ''),
+          phone: document.getElementById('bizPhone').value.trim(),
+          theme_color: document.getElementById('bizThemeColor').value,
+          address: document.getElementById('bizAddress').value.trim(),
+          maps_url: document.getElementById('bizMapsUrl').value.trim(),
+          hero_eyebrow: document.getElementById('cmsEyebrow').value.trim(),
+          hero_title: document.getElementById('cmsHeroTitle').value.trim(),
+          hero_sub: document.getElementById('cmsHeroSub').value.trim(),
+          licences,
+          pharmacists,
+        };
+
+        PharmacyStore.saveBusinessProfile(updated);
+
+        if (!isDemoMode) {
+          try {
+            await PharmacyApp.apiFetch('api/profile.php', {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(updated),
+            });
+          } catch (err) {
+            PharmacyApp.showToast(err.message, true);
+            return;
+          }
+        } else {
+          PharmacyStore.addDemoAuditLog('admin', 'CMS_UPDATE', `Updated business profile: ${updated.name}`);
+        }
+        PharmacyApp.showToast('Business details & CMS updated!');
+      });
+
+      document.getElementById('exportConfigBtn').addEventListener('click', () => {
+        const data = {
+          profile: PharmacyStore.getBusinessProfile(),
+          medicines: PharmacyStore.getDemoMedicines()
+        };
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'pharmacy-setup.json';
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById('importConfigInput').addEventListener('change', async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        try {
+          const parsed = JSON.parse(await file.text());
+          if (parsed.profile) PharmacyStore.saveBusinessProfile(parsed.profile);
+          if (Array.isArray(parsed.medicines)) PharmacyStore.saveDemoMedicines(parsed.medicines);
+          loadBusinessSettings();
+          loadMedicines();
+          PharmacyApp.showToast('Pharmacy configuration imported!');
+        } catch {
+          PharmacyApp.showToast('Invalid configuration JSON file.', true);
+        }
+      });
+
+      document.getElementById('resetConfigBtn').addEventListener('click', () => {
+        if (!confirm('Reset business & CMS settings to default Arogya Pharmacy?')) return;
+        PharmacyStore.resetBusinessProfile();
+        loadBusinessSettings();
+        PharmacyApp.showToast('Reset to default pharmacy settings.');
       });
 
       async function loadAuditLogs() {

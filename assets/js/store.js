@@ -4,6 +4,50 @@ window.PharmacyStore = (() => {
   const RX_KEY = 'arogya_prescriptions_v1';
   const DEMO_MEDS_KEY = 'arogya_demo_medicines_v1';
   const DEMO_AUDIT_KEY = 'arogya_demo_audit_v1';
+  const CMS_PROFILE_KEY = 'arogya_cms_profile_v1';
+
+  const DEFAULT_PROFILE = {
+    name: 'Arogya Multispeciality Hospital Pharmacy',
+    address: 'Sector 12, Gomti Nagar, Lucknow, Uttar Pradesh – 226010',
+    phone: '+91 522 400 1234',
+    whatsapp_number: '915224001234',
+    maps_url: 'https://maps.google.com/?q=Sector+12+Gomti+Nagar+Lucknow+226010',
+    theme_color: '#0f766e',
+    hero_eyebrow: 'Pharmacist On Duty 24×7 · UP FSDA Verified',
+    hero_title: 'Honest Medicine Pricing, Guided by Real Pharmacists',
+    hero_sub: 'Compare hospital PTC rates against MRP in real time, upload prescriptions in 30 seconds, and get 2-hour local delivery.',
+    refill_text: 'Monthly refill due? Returning patients can re-upload a prescription in 30 seconds for priority pharmacist review.',
+    licences: [
+      { form: 'Form 20 (Retail Drug Licence)', number: 'UP/LKO/20/2024/0841', valid_till: '2029-12-31', status: 'Active' },
+      { form: 'Form 21 (Schedule C & C1 Retail)', number: 'UP/LKO/21/2024/0842', valid_till: '2029-12-31', status: 'Active' },
+      { form: 'Form 20B / 21B (Wholesale & Hospital Supply)', number: 'UP/LKO/20B-21B/2024/0843', valid_till: '2029-12-31', status: 'Active' }
+    ],
+    pharmacists: [
+      { name: 'Dr. Ramesh Kumar Verma', reg_no: 'UP-PH/2018/45210', shift: 'Day Shift: 8:00 AM – 8:00 PM', qualification: 'M.Pharm, Reg. Pharmacist' },
+      { name: 'Priya Singh', reg_no: 'UP-PH/2021/61892', shift: 'Night Shift: 8:00 PM – 8:00 AM', qualification: 'B.Pharm, Reg. Pharmacist' }
+    ]
+  };
+
+  function getBusinessProfile() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(CMS_PROFILE_KEY));
+      if (saved && typeof saved === 'object') {
+        return { ...DEFAULT_PROFILE, ...saved };
+      }
+    } catch { /* ignore */ }
+    return { ...DEFAULT_PROFILE };
+  }
+
+  function saveBusinessProfile(profile) {
+    const merged = { ...DEFAULT_PROFILE, ...profile };
+    localStorage.setItem(CMS_PROFILE_KEY, JSON.stringify(merged));
+    return merged;
+  }
+
+  function resetBusinessProfile() {
+    localStorage.removeItem(CMS_PROFILE_KEY);
+    return { ...DEFAULT_PROFILE };
+  }
 
   const FALLBACK_MEDICINES = [
     { id: 1, brand_name: 'Augmentin 625 Duo', generic_name: 'Amoxycillin 500mg + Clavulanic Acid 125mg', manufacturer: 'GlaxoSmithKline', category: 'Antibiotics', ptr: 142.50, ptc: 171.00, mrp: 204.80, stock_status: 'In Stock' },
@@ -119,13 +163,17 @@ window.PharmacyStore = (() => {
   }
 
   function getWhatsAppOrderUrl(med, qty = 1) {
-    const msg = `Hello Arogya Pharmacy, I would like to order:\n• Medicine: ${med.brand_name} (${med.generic_name})\n• Pack: ${med.pack_size}\n• Quantity: ${qty}\n• Listed Price: ₹${Number(med.ptc).toFixed(2)}\nPlease confirm availability.`;
-    return `https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(msg)}`;
+    const p = getBusinessProfile();
+    const wa = (p.whatsapp_number || OWNER_WHATSAPP).replace(/\D/g, '');
+    const msg = `Hello ${p.name}, I would like to order:\n• Medicine: ${med.brand_name} (${med.generic_name})\n• Pack: ${med.pack_size}\n• Quantity: ${qty}\n• Listed Price: ₹${Number(med.ptc).toFixed(2)}\nPlease confirm availability.`;
+    return `https://wa.me/${wa}?text=${encodeURIComponent(msg)}`;
   }
 
   function getWhatsAppRxUrl(phone, fileName) {
-    const msg = `Hello Arogya Pharmacy, I have uploaded my prescription (${fileName}) from phone ${phone}. Please review and confirm my medicines.`;
-    return `https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(msg)}`;
+    const p = getBusinessProfile();
+    const wa = (p.whatsapp_number || OWNER_WHATSAPP).replace(/\D/g, '');
+    const msg = `Hello ${p.name}, I have uploaded my prescription (${fileName}) from phone ${phone}. Please review and confirm my medicines.`;
+    return `https://wa.me/${wa}?text=${encodeURIComponent(msg)}`;
   }
 
   function getPrescriptions() {
@@ -140,6 +188,10 @@ window.PharmacyStore = (() => {
 
   return {
     OWNER_WHATSAPP,
+    DEFAULT_PROFILE,
+    getBusinessProfile,
+    saveBusinessProfile,
+    resetBusinessProfile,
     fetchCatalog,
     getDemoMedicines,
     saveDemoMedicines,

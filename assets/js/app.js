@@ -85,16 +85,49 @@ window.PharmacyApp = (() => {
     });
   }
 
+  function applyCmsToPage(profile) {
+    if (!profile) return;
+    if (profile.theme_color) {
+      document.documentElement.style.setProperty('--color-primary', profile.theme_color);
+    }
+    const nameEl = document.getElementById('headerPharmacyName');
+    if (nameEl && profile.name) nameEl.textContent = profile.name;
+
+    const heroTitleEl = document.getElementById('heroHeading');
+    if (heroTitleEl && profile.hero_title) heroTitleEl.textContent = profile.hero_title;
+
+    const heroSubEl = document.getElementById('heroSubtext');
+    if (heroSubEl && profile.hero_sub) heroSubEl.textContent = profile.hero_sub;
+
+    const eyebrowEl = document.getElementById('heroEyebrowText');
+    if (eyebrowEl && profile.hero_eyebrow) eyebrowEl.textContent = profile.hero_eyebrow;
+
+    const waDigits = (profile.whatsapp_number || '915224001234').replace(/\D/g, '');
+    document.querySelectorAll('a[href^="https://wa.me/"]').forEach((a) => {
+      a.href = a.href.replace(/https:\/\/wa\.me\/\d+/, `https://wa.me/${waDigits}`);
+    });
+
+    if (profile.phone) {
+      const telHref = 'tel:' + profile.phone.replace(/\s+/g, '');
+      document.querySelectorAll('a[href^="tel:"]').forEach((a) => {
+        a.href = telHref;
+        if (a.textContent.includes('+91')) a.textContent = `24×7 Helpline: ${profile.phone}`;
+      });
+    }
+  }
+
   async function loadHeaderProfile() {
+    const localProfile = window.PharmacyStore ? window.PharmacyStore.getBusinessProfile() : null;
+    applyCmsToPage(localProfile);
     try {
       const { profile } = await apiFetch('api/profile.php');
-      const nameEl = document.getElementById('headerPharmacyName');
+      const merged = localProfile ? { ...profile, ...localProfile } : profile;
+      applyCmsToPage(merged);
       const updEl = document.getElementById('lastUpdatedValue');
-      if (nameEl && profile.name) nameEl.textContent = profile.name;
       if (updEl && profile.last_updated) updEl.textContent = formatDateTime(profile.last_updated);
-      return profile;
+      return merged;
     } catch {
-      return null;
+      return localProfile;
     }
   }
 
