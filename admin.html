@@ -587,7 +587,8 @@
           pharmacists,
         };
 
-        PharmacyStore.saveBusinessProfile(updated);
+        const saved = PharmacyStore.saveBusinessProfile(updated);
+        PharmacyApp.applyCmsToPage(saved);
 
         if (!isDemoMode) {
           try {
@@ -637,7 +638,8 @@
 
       document.getElementById('resetConfigBtn').addEventListener('click', () => {
         if (!confirm('Reset business & CMS settings to default Arogya Pharmacy?')) return;
-        PharmacyStore.resetBusinessProfile();
+        const def = PharmacyStore.resetBusinessProfile();
+        PharmacyApp.applyCmsToPage(def);
         loadBusinessSettings();
         PharmacyApp.showToast('Reset to default pharmacy settings.');
       });

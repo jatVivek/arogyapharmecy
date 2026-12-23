@@ -132,7 +132,7 @@ a:hover { text-decoration: underline; }
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  background: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%);
+  background: var(--color-primary);
   color: #fff;
   display: grid;
   place-items: center;
@@ -480,13 +480,13 @@ th { background: var(--color-surface-soft); font-size: var(--text-xs); text-tran
    ========================================================================== */
 .hero-signature {
   position: relative;
-  background: radial-gradient(circle at 85% 20%, rgba(20, 184, 166, 0.28), transparent 45%),
-              linear-gradient(135deg, #064e3b 0%, #0f766e 65%, #115e59 100%);
+  background: radial-gradient(circle at 85% 20%, rgba(255, 255, 255, 0.16), transparent 45%),
+              linear-gradient(135deg, var(--color-primary) 0%, #0f172a 140%);
   color: #ffffff;
   border-radius: 28px;
   padding: 40px 36px;
   margin-bottom: 28px;
-  box-shadow: 0 20px 44px rgba(6, 78, 59, 0.22);
+  box-shadow: 0 20px 44px rgba(15, 23, 42, 0.18);
   overflow: hidden;
 }
 

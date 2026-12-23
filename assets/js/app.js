@@ -89,9 +89,16 @@ window.PharmacyApp = (() => {
     if (!profile) return;
     if (profile.theme_color) {
       document.documentElement.style.setProperty('--color-primary', profile.theme_color);
+      document.documentElement.style.setProperty('--color-primary-hover', profile.theme_color);
     }
     const nameEl = document.getElementById('headerPharmacyName');
     if (nameEl && profile.name) nameEl.textContent = profile.name;
+
+    const footerNameEl = document.getElementById('footerPharmacyName');
+    if (footerNameEl && profile.name) footerNameEl.textContent = profile.name;
+
+    const footerAddrEl = document.getElementById('footerAddress');
+    if (footerAddrEl && profile.address) footerAddrEl.textContent = profile.address;
 
     const heroTitleEl = document.getElementById('heroHeading');
     if (heroTitleEl && profile.hero_title) heroTitleEl.textContent = profile.hero_title;
@@ -147,6 +154,7 @@ window.PharmacyApp = (() => {
     setLang,
     t,
     applyTranslations,
+    applyCmsToPage,
     showToast,
     apiFetch,
     formatCurrency,
@@ -156,3 +164,9 @@ window.PharmacyApp = (() => {
     initCommon,
   };
 })();
+
+document.addEventListener('DOMContentLoaded', () => {
+  if (window.PharmacyStore && window.PharmacyApp) {
+    window.PharmacyApp.applyCmsToPage(window.PharmacyStore.getBusinessProfile());
+  }
+});
