@@ -122,6 +122,15 @@ window.PharmacyApp = (() => {
         if (a.textContent.includes('+91')) a.textContent = `24×7 Helpline: ${profile.phone}`;
       });
     }
+
+    const slug = window.PharmacyStore && window.PharmacyStore.getStoreSlug ? window.PharmacyStore.getStoreSlug() : '';
+    if (slug) {
+      document.querySelectorAll('a[href$=".html"], a[href*=".html?"]').forEach((a) => {
+        const href = a.getAttribute('href');
+        if (!href || href.startsWith('http') || href.includes('store=')) return;
+        a.setAttribute('href', href + (href.includes('?') ? '&' : '?') + 'store=' + encodeURIComponent(slug));
+      });
+    }
   }
 
   async function loadHeaderProfile() {

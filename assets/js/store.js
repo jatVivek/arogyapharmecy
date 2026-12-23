@@ -28,9 +28,18 @@ window.PharmacyStore = (() => {
     ]
   };
 
-  async function fetchPublishedConfig() {
+  function getStoreSlug() {
     try {
-      const res = await fetch('pharmacy-config.json?t=' + Date.now(), { cache: 'no-store' });
+      const slug = new URLSearchParams(window.location.search).get('store');
+      return slug ? slug.replace(/[^a-zA-Z0-9_-]/g, '') : '';
+    } catch { return ''; }
+  }
+
+  async function fetchPublishedConfig() {
+    const slug = getStoreSlug();
+    const url = slug ? `stores/${slug}.json?t=${Date.now()}` : `pharmacy-config.json?t=${Date.now()}`;
+    try {
+      const res = await fetch(url, { cache: 'no-store' });
       if (res.ok) return await res.json();
     } catch { /* ignore */ }
     return null;
@@ -116,6 +125,10 @@ window.PharmacyStore = (() => {
     } catch {
       // Fallback when running on static host like Vercel
     }
+    const cfg = await fetchPublishedConfig();
+    if (cfg && Array.isArray(cfg.medicines) && cfg.medicines.length && !localStorage.getItem(DEMO_MEDS_KEY)) {
+      return cfg.medicines.map(enrichMedicine);
+    }
     return getDemoMedicines().map(enrichMedicine);
   }
 
@@ -200,6 +213,7 @@ window.PharmacyStore = (() => {
   return {
     OWNER_WHATSAPP,
     DEFAULT_PROFILE,
+    getStoreSlug,
     fetchPublishedConfig,
     getLocalCmsOverride,
     getBusinessProfile,

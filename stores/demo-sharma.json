@@ -1,0 +1,29 @@
+{
+  "profile": {
+    "name": "Sharma Care Pharmacy (24×7)",
+    "address": "18, Hazratganj Main Road, Lucknow, UP – 226001",
+    "phone": "+91 522 220 9876",
+    "whatsapp_number": "915222209876",
+    "maps_url": "https://maps.google.com/?q=Hazratganj+Lucknow+226001",
+    "theme_color": "#1d4ed8",
+    "hero_eyebrow": "24×7 Verified Pharmacy · Hazratganj, Lucknow",
+    "hero_title": "Genuine Medicines & Fast Home Delivery",
+    "hero_sub": "Transparent MRP & hospital billing rates. Order directly on WhatsApp in seconds.",
+    "licences": [
+      {
+        "form": "Form 20 (Retail Drug Licence)",
+        "number": "UP/LKO/20/2025/1102",
+        "valid_till": "2030-12-31",
+        "status": "Active"
+      }
+    ],
+    "pharmacists": [
+      {
+        "name": "Anil Kumar Sharma",
+        "reg_no": "UP-PH/2019/51024",
+        "shift": "Day Shift: 8:00 AM – 8:00 PM",
+        "qualification": "B.Pharm, Reg. Pharmacist"
+      }
+    ]
+  }
+}
