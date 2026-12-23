@@ -3,23 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Staff Admin Portal | UP FSDA Hospital Pharmacy Portal</title>
+  <title>Staff Admin Portal | Arogya Pharmacy</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
   <header class="site-header">
     <div class="container">
       <div class="header-inner">
-        <div class="brand-block">
+        <a href="index.html" class="brand-block">
           <div class="brand-icon" aria-hidden="true">Rx</div>
           <div>
             <p class="brand-title">Staff Admin Portal</p>
             <p class="brand-sub">UP FSDA Circular FSDA/OC/2026-27/3208</p>
           </div>
-        </div>
+        </a>
         <div class="header-meta">
           <a href="index.html" class="btn btn-outline btn-sm">Public Directory</a>
           <button type="button" id="logoutBtn" class="btn btn-danger btn-sm" style="display:none;">Logout</button>
@@ -30,10 +30,14 @@
 
   <main class="main-content">
     <div class="container">
+      <div id="demoModeBanner" class="alert alert-info" style="display:none;">
+        <strong>Vercel Static Demo Mode:</strong> PHP backend is not active on this host. Changes are saved in your browser's <code>localStorage</code> and reflected live on the public directory.
+      </div>
+
       <!-- Login Section -->
       <section id="loginSection" class="card" style="max-width:440px; margin:32px auto;">
         <h1 style="margin-top:0; font-size:1.35rem;">Staff Login</h1>
-        <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:16px;">
+        <p style="font-size:0.88rem; color:var(--color-text-muted); margin-bottom:16px;">
           Demo credentials: <code>admin</code> / <code>fsda2026</code>
         </p>
         <form id="loginForm" style="display:grid; gap:12px;">
@@ -51,25 +55,25 @@
 
       <!-- Admin Dashboard -->
       <section id="dashboardSection" style="display:none;">
-        <div class="stats-strip">
-          <div class="stat-box">
-            <div class="stat-label">Total Medicines</div>
-            <div class="stat-value" id="statTotal">0</div>
+        <div class="grid-3" style="margin-bottom:20px;">
+          <div class="card" style="margin:0;">
+            <div style="font-size:0.85rem; color:var(--color-text-muted);">Total Medicines</div>
+            <div id="statTotal" style="font-size:1.6rem; font-weight:700; color:var(--color-primary);">0</div>
           </div>
-          <div class="stat-box">
-            <div class="stat-label">In Stock</div>
-            <div class="stat-value" id="statInStock">0</div>
+          <div class="card" style="margin:0;">
+            <div style="font-size:0.85rem; color:var(--color-text-muted);">In Stock</div>
+            <div id="statInStock" style="font-size:1.6rem; font-weight:700; color:var(--color-success);">0</div>
           </div>
-          <div class="stat-box">
-            <div class="stat-label">Low / Out of Stock</div>
-            <div class="stat-value" id="statLowOut">0</div>
+          <div class="card" style="margin:0;">
+            <div style="font-size:0.85rem; color:var(--color-text-muted);">Low / Out of Stock</div>
+            <div id="statLowOut" style="font-size:1.6rem; font-weight:700; color:var(--color-accent);">0</div>
           </div>
         </div>
 
-        <div class="chips-row" role="tablist">
-          <button type="button" class="chip active" id="tabMedicinesBtn">Manage Medicines</button>
-          <button type="button" class="chip" id="tabCsvBtn">Bulk CSV Upload</button>
-          <button type="button" class="chip" id="tabAuditBtn">Audit Logs</button>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px;" role="tablist">
+          <button type="button" class="btn btn-primary btn-sm" id="tabMedicinesBtn">Manage Medicines</button>
+          <button type="button" class="btn btn-outline btn-sm" id="tabCsvBtn">Bulk CSV Upload</button>
+          <button type="button" class="btn btn-outline btn-sm" id="tabAuditBtn">Audit Logs</button>
         </div>
 
         <!-- Tab 1: Medicines CRUD -->
@@ -118,7 +122,7 @@
         <!-- Tab 2: Bulk CSV Upload -->
         <div id="tabCsv" class="card" style="display:none;">
           <h2 style="margin-top:0; font-size:1.1rem;">Bulk CSV Upload</h2>
-          <p style="font-size:0.9rem; color:var(--text-muted);">
+          <p style="font-size:0.9rem; color:var(--color-text-muted);">
             Columns: <code>brand_name,generic_name,manufacturer,category,ptr,ptc,mrp,stock_status</code>
           </p>
           <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:14px;">
@@ -149,11 +153,16 @@
   </main>
 
   <script src="assets/js/app.js"></script>
+  <script src="assets/js/store.js"></script>
   <script>
     (() => {
+      const DEMO_AUTH_KEY = 'arogya_demo_auth_v1';
+      let isDemoMode = false;
+
       const loginSection = document.getElementById('loginSection');
       const dashboardSection = document.getElementById('dashboardSection');
       const logoutBtn = document.getElementById('logoutBtn');
+      const demoBanner = document.getElementById('demoModeBanner');
 
       const tabBtns = {
         med: document.getElementById('tabMedicinesBtn'),
@@ -166,9 +175,14 @@
         audit: document.getElementById('tabAudit'),
       };
 
+      function enableDemoMode() {
+        isDemoMode = true;
+        demoBanner.style.display = 'block';
+      }
+
       function switchTab(active) {
         Object.keys(tabBtns).forEach((k) => {
-          tabBtns[k].classList.toggle('active', k === active);
+          tabBtns[k].className = k === active ? 'btn btn-primary btn-sm' : 'btn btn-outline btn-sm';
           tabPanels[k].style.display = k === active ? 'block' : 'none';
         });
         if (active === 'audit') loadAuditLogs();
@@ -181,14 +195,17 @@
       async function checkAuth() {
         try {
           const data = await PharmacyApp.apiFetch('api/auth.php');
-          if (data.authenticated) {
-            showDashboard();
-          } else {
-            showLogin();
+          if (data && typeof data.authenticated === 'boolean') {
+            if (data.authenticated) showDashboard();
+            else showLogin();
+            return;
           }
         } catch {
-          showLogin();
+          // PHP endpoint not available (e.g. Vercel static hosting)
         }
+        enableDemoMode();
+        if (localStorage.getItem(DEMO_AUTH_KEY) === '1') showDashboard();
+        else showLogin();
       }
 
       function showLogin() {
@@ -206,55 +223,81 @@
 
       document.getElementById('loginForm').addEventListener('submit', async (e) => {
         e.preventDefault();
-        try {
-          await PharmacyApp.apiFetch('api/auth.php', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              username: document.getElementById('loginUsername').value.trim(),
-              password: document.getElementById('loginPassword').value,
-            }),
-          });
-          PharmacyApp.showToast('Logged in successfully.');
+        const username = document.getElementById('loginUsername').value.trim();
+        const password = document.getElementById('loginPassword').value;
+
+        if (!isDemoMode) {
+          try {
+            await PharmacyApp.apiFetch('api/auth.php', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ username, password }),
+            });
+            PharmacyApp.showToast('Logged in successfully.');
+            showDashboard();
+            return;
+          } catch (err) {
+            if (!/405|404|JSON/i.test(err.message)) {
+              PharmacyApp.showToast(err.message, true);
+              return;
+            }
+            enableDemoMode();
+          }
+        }
+
+        if (username === 'admin' && password === 'fsda2026') {
+          localStorage.setItem(DEMO_AUTH_KEY, '1');
+          PharmacyStore.addDemoAuditLog('admin', 'LOGIN', 'Logged in (Vercel Demo Mode).');
+          PharmacyApp.showToast('Logged in (Demo Mode).');
           showDashboard();
-        } catch (err) {
-          PharmacyApp.showToast(err.message, true);
+        } else {
+          PharmacyApp.showToast('Invalid username or password. Use admin / fsda2026.', true);
         }
       });
 
       logoutBtn.addEventListener('click', async () => {
-        await PharmacyApp.apiFetch('api/auth.php?action=logout', { method: 'POST' });
+        if (!isDemoMode) {
+          await PharmacyApp.apiFetch('api/auth.php?action=logout', { method: 'POST' }).catch(() => {});
+        }
+        localStorage.removeItem(DEMO_AUTH_KEY);
         PharmacyApp.showToast('Logged out.');
         showLogin();
       });
 
       async function loadMedicines() {
-        try {
-          const data = await PharmacyApp.apiFetch('api/medicines.php');
-          const items = data.medicines || [];
-          document.getElementById('statTotal').textContent = items.length;
-          const inStock = items.filter((m) => m.stock_status === 'In Stock').length;
-          document.getElementById('statInStock').textContent = inStock;
-          document.getElementById('statLowOut').textContent = items.length - inStock;
-
-          const tbody = document.getElementById('adminMedTableBody');
-          tbody.innerHTML = items.map((m) => `
-            <tr>
-              <td><strong>${m.brand_name}</strong><br><small style="color:var(--text-muted)">${m.manufacturer} · ${m.category}</small></td>
-              <td>${m.generic_name}</td>
-              <td class="price-num">${PharmacyApp.formatCurrency(m.ptr)}</td>
-              <td class="price-num">${PharmacyApp.formatCurrency(m.ptc)}</td>
-              <td class="price-num">${PharmacyApp.formatCurrency(m.mrp)}</td>
-              <td><span class="${PharmacyApp.statusBadgeClass(m.stock_status)}">${m.stock_status}</span></td>
-              <td style="white-space:nowrap;">
-                <button type="button" class="btn btn-outline btn-sm" onclick='editMed(${JSON.stringify(m)})'>Edit</button>
-                <button type="button" class="btn btn-danger btn-sm" onclick="deleteMed(${m.id})">Delete</button>
-              </td>
-            </tr>
-          `).join('');
-        } catch (err) {
-          PharmacyApp.showToast(err.message, true);
+        let items = [];
+        if (!isDemoMode) {
+          try {
+            const data = await PharmacyApp.apiFetch('api/medicines.php');
+            items = data.medicines || [];
+          } catch {
+            enableDemoMode();
+            items = PharmacyStore.getDemoMedicines();
+          }
+        } else {
+          items = PharmacyStore.getDemoMedicines();
         }
+
+        document.getElementById('statTotal').textContent = items.length;
+        const inStock = items.filter((m) => m.stock_status === 'In Stock').length;
+        document.getElementById('statInStock').textContent = inStock;
+        document.getElementById('statLowOut').textContent = items.length - inStock;
+
+        const tbody = document.getElementById('adminMedTableBody');
+        tbody.innerHTML = items.map((m) => `
+          <tr>
+            <td><strong>${m.brand_name}</strong><br><small style="color:var(--color-text-muted)">${m.manufacturer} · ${m.category}</small></td>
+            <td>${m.generic_name}</td>
+            <td>${PharmacyApp.formatCurrency(m.ptr)}</td>
+            <td>${PharmacyApp.formatCurrency(m.ptc)}</td>
+            <td>${PharmacyApp.formatCurrency(m.mrp)}</td>
+            <td><span class="${PharmacyApp.statusBadgeClass(m.stock_status)}">${m.stock_status}</span></td>
+            <td style="white-space:nowrap;">
+              <button type="button" class="btn btn-outline btn-sm" onclick='editMed(${JSON.stringify(m)})'>Edit</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteMed(${m.id})">Delete</button>
+            </td>
+          </tr>
+        `).join('');
       }
 
       window.editMed = (m) => {
@@ -296,29 +339,57 @@
           stock_status: document.getElementById('medStatus').value,
         };
 
-        try {
-          await PharmacyApp.apiFetch('api/medicines.php', {
-            method: id ? 'PUT' : 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(payload),
-          });
-          PharmacyApp.showToast(id ? 'Medicine updated.' : 'Medicine added.');
-          resetForm();
-          loadMedicines();
-        } catch (err) {
-          PharmacyApp.showToast(err.message, true);
+        if (!isDemoMode) {
+          try {
+            await PharmacyApp.apiFetch('api/medicines.php', {
+              method: id ? 'PUT' : 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload),
+            });
+            PharmacyApp.showToast(id ? 'Medicine updated.' : 'Medicine added.');
+            resetForm();
+            loadMedicines();
+            return;
+          } catch (err) {
+            PharmacyApp.showToast(err.message, true);
+            return;
+          }
         }
+
+        const list = PharmacyStore.getDemoMedicines();
+        if (id) {
+          const idx = list.findIndex((x) => Number(x.id) === Number(id));
+          if (idx >= 0) list[idx] = { ...list[idx], ...payload };
+          PharmacyStore.addDemoAuditLog('admin', 'UPDATE', `Updated ${payload.brand_name}`);
+        } else {
+          const nextId = list.reduce((max, x) => Math.max(max, Number(x.id) || 0), 0) + 1;
+          list.unshift({ ...payload, id: nextId });
+          PharmacyStore.addDemoAuditLog('admin', 'CREATE', `Added ${payload.brand_name}`);
+        }
+        PharmacyStore.saveDemoMedicines(list);
+        PharmacyApp.showToast(id ? 'Medicine updated.' : 'Medicine added.');
+        resetForm();
+        loadMedicines();
       });
 
       window.deleteMed = async (id) => {
         if (!confirm('Delete this medicine?')) return;
-        try {
-          await PharmacyApp.apiFetch('api/medicines.php?id=' + id, { method: 'DELETE' });
-          PharmacyApp.showToast('Medicine deleted.');
-          loadMedicines();
-        } catch (err) {
-          PharmacyApp.showToast(err.message, true);
+        if (!isDemoMode) {
+          try {
+            await PharmacyApp.apiFetch('api/medicines.php?id=' + id, { method: 'DELETE' });
+            PharmacyApp.showToast('Medicine deleted.');
+            loadMedicines();
+            return;
+          } catch (err) {
+            PharmacyApp.showToast(err.message, true);
+            return;
+          }
         }
+        const list = PharmacyStore.getDemoMedicines().filter((x) => Number(x.id) !== Number(id));
+        PharmacyStore.saveDemoMedicines(list);
+        PharmacyStore.addDemoAuditLog('admin', 'DELETE', `Deleted medicine #${id}`);
+        PharmacyApp.showToast('Medicine deleted.');
+        loadMedicines();
       };
 
       document.getElementById('downloadSampleCsvBtn').addEventListener('click', () => {
@@ -340,33 +411,72 @@
         e.preventDefault();
         const file = document.getElementById('csvFileInput').files[0];
         if (!file) return;
-        const fd = new FormData();
-        fd.append('csv_file', file);
-        try {
-          const res = await PharmacyApp.apiFetch('api/upload-csv.php', { method: 'POST', body: fd });
-          PharmacyApp.showToast(res.message);
-          e.target.reset();
-          loadMedicines();
-        } catch (err) {
-          PharmacyApp.showToast(err.message, true);
+
+        if (!isDemoMode) {
+          const fd = new FormData();
+          fd.append('csv_file', file);
+          try {
+            const res = await PharmacyApp.apiFetch('api/upload-csv.php', { method: 'POST', body: fd });
+            PharmacyApp.showToast(res.message);
+            e.target.reset();
+            loadMedicines();
+            return;
+          } catch (err) {
+            PharmacyApp.showToast(err.message, true);
+            return;
+          }
         }
+
+        const text = await file.text();
+        const lines = text.split(/\r?\n/).filter((l) => l.trim());
+        const list = PharmacyStore.getDemoMedicines();
+        let nextId = list.reduce((max, x) => Math.max(max, Number(x.id) || 0), 0) + 1;
+        let added = 0;
+
+        lines.forEach((line, idx) => {
+          const cols = line.split(',').map((c) => c.trim());
+          if (idx === 0 && /brand/i.test(cols[0])) return;
+          if (cols.length < 8 || Number.isNaN(Number(cols[4]))) return;
+          list.unshift({
+            id: nextId++,
+            brand_name: cols[0],
+            generic_name: cols[1],
+            manufacturer: cols[2],
+            category: cols[3],
+            ptr: Number(cols[4]),
+            ptc: Number(cols[5]),
+            mrp: Number(cols[6]),
+            stock_status: cols[7] || 'In Stock'
+          });
+          added++;
+        });
+        PharmacyStore.saveDemoMedicines(list);
+        PharmacyStore.addDemoAuditLog('admin', 'CSV_UPLOAD', `Imported ${added} medicines via CSV.`);
+        PharmacyApp.showToast(`CSV import complete: ${added} medicines added.`);
+        e.target.reset();
+        loadMedicines();
       });
 
       async function loadAuditLogs() {
-        try {
-          const data = await PharmacyApp.apiFetch('api/audit-logs.php');
-          const tbody = document.getElementById('auditTableBody');
-          tbody.innerHTML = (data.logs || []).map((l) => `
-            <tr>
-              <td style="white-space:nowrap;">${PharmacyApp.formatDateTime(l.created_at)}</td>
-              <td><strong>${l.username}</strong></td>
-              <td><span class="status-badge status-in">${l.action_type}</span></td>
-              <td>${l.description}</td>
-            </tr>
-          `).join('');
-        } catch (err) {
-          PharmacyApp.showToast(err.message, true);
+        let logs = [];
+        if (!isDemoMode) {
+          try {
+            const data = await PharmacyApp.apiFetch('api/audit-logs.php');
+            logs = data.logs || [];
+          } catch {
+            logs = PharmacyStore.getDemoAuditLogs();
+          }
+        } else {
+          logs = PharmacyStore.getDemoAuditLogs();
         }
+        document.getElementById('auditTableBody').innerHTML = logs.map((l) => `
+          <tr>
+            <td style="white-space:nowrap;">${PharmacyApp.formatDateTime(l.created_at)}</td>
+            <td><strong>${l.username}</strong></td>
+            <td><span class="status-badge status-in">${l.action_type}</span></td>
+            <td>${l.description}</td>
+          </tr>
+        `).join('');
       }
 
       checkAuth();

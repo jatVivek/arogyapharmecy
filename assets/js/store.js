@@ -2,6 +2,8 @@
 window.PharmacyStore = (() => {
   const OWNER_WHATSAPP = '915224001234';
   const RX_KEY = 'arogya_prescriptions_v1';
+  const DEMO_MEDS_KEY = 'arogya_demo_medicines_v1';
+  const DEMO_AUDIT_KEY = 'arogya_demo_audit_v1';
 
   const FALLBACK_MEDICINES = [
     { id: 1, brand_name: 'Augmentin 625 Duo', generic_name: 'Amoxycillin 500mg + Clavulanic Acid 125mg', manufacturer: 'GlaxoSmithKline', category: 'Antibiotics', ptr: 142.50, ptc: 171.00, mrp: 204.80, stock_status: 'In Stock' },
@@ -57,9 +59,36 @@ window.PharmacyStore = (() => {
         return data.medicines.map(enrichMedicine);
       }
     } catch {
-      // Fallback when opened without PHP server
+      // Fallback when running on static host like Vercel
     }
-    return FALLBACK_MEDICINES.map(enrichMedicine);
+    return getDemoMedicines().map(enrichMedicine);
+  }
+
+  function getDemoMedicines() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(DEMO_MEDS_KEY));
+      if (Array.isArray(saved) && saved.length) return saved;
+    } catch { /* ignore */ }
+    localStorage.setItem(DEMO_MEDS_KEY, JSON.stringify(FALLBACK_MEDICINES));
+    return [...FALLBACK_MEDICINES];
+  }
+
+  function saveDemoMedicines(list) {
+    localStorage.setItem(DEMO_MEDS_KEY, JSON.stringify(list));
+  }
+
+  function getDemoAuditLogs() {
+    try {
+      const logs = JSON.parse(localStorage.getItem(DEMO_AUDIT_KEY));
+      if (Array.isArray(logs)) return logs;
+    } catch { /* ignore */ }
+    return [{ username: 'system', action_type: 'SEED', description: 'Vercel demo catalog initialized.', created_at: new Date().toISOString() }];
+  }
+
+  function addDemoAuditLog(username, action_type, description) {
+    const logs = getDemoAuditLogs();
+    logs.unshift({ username, action_type, description, created_at: new Date().toISOString() });
+    localStorage.setItem(DEMO_AUDIT_KEY, JSON.stringify(logs.slice(0, 50)));
   }
 
   function levenshtein(a, b) {
@@ -112,6 +141,10 @@ window.PharmacyStore = (() => {
   return {
     OWNER_WHATSAPP,
     fetchCatalog,
+    getDemoMedicines,
+    saveDemoMedicines,
+    getDemoAuditLogs,
+    addDemoAuditLog,
     enrichMedicine,
     matchesQuery,
     getWhatsAppOrderUrl,
