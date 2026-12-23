@@ -45,43 +45,36 @@
 
   <main id="mainContent" class="main-content">
     <div class="container">
-      <!-- Modern Split Hero -->
-      <section class="hero-modern" aria-labelledby="heroHeading">
-        <div>
-          <span class="hero-eyebrow">UP FSDA &amp; DPCO 2013 Verified Pharmacy</span>
-          <h1 id="heroHeading">Safe, Transparent Medicines—Delivered 24×7</h1>
-          <p style="color:var(--color-text-muted); max-width:56ch; margin:0 0 20px;">
-            Search genuine hospital &amp; retail medicines by brand or generic salt. Every listing displays verified MRP &amp; hospital PTC rates with zero hidden fees.
-          </p>
+      <!-- Unique Dribbble-Inspired Signature Hero -->
+      <section class="hero-signature" aria-labelledby="heroHeading">
+        <div class="signature-bento">
+          <div>
+            <div class="duty-pill">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              <span>Pharmacist On Duty 24×7 · UP FSDA Verified</span>
+            </div>
+            <h1 id="heroHeading">Honest Medicine Pricing, Guided by Real Pharmacists</h1>
+            <p style="max-width:54ch; margin:0 0 20px;">
+              Compare hospital PTC rates against MRP in real time, upload prescriptions in 30 seconds, and get 2-hour Lucknow delivery.
+            </p>
 
-          <div class="search-wrap" role="search">
-            <label for="searchInput" class="sr-only">Search medicines by brand or generic salt</label>
-            <input type="search" id="searchInput" class="input pill-search" placeholder="Search by brand (e.g. Dolo 650) or salt (e.g. Paracetamol)..." autocomplete="off" aria-autocomplete="list" aria-controls="autocompleteList">
-            <div id="autocompleteList" class="autocomplete-list" role="listbox" aria-label="Search suggestions"></div>
+            <div class="search-wrap" role="search">
+              <label for="searchInput" class="sr-only">Search medicines by brand or generic salt</label>
+              <input type="search" id="searchInput" class="input pill-search" placeholder="Search brand (e.g. Dolo 650) or salt (e.g. Paracetamol)..." autocomplete="off" aria-autocomplete="list" aria-controls="autocompleteList">
+              <div id="autocompleteList" class="autocomplete-list" role="listbox" aria-label="Search suggestions"></div>
+            </div>
+
+            <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:18px;">
+              <a href="prescription.html" class="btn btn-accent">Upload Prescription</a>
+              <a href="tel:+915224001234" class="btn btn-outline" style="background:rgba(255,255,255,0.14); color:#fff; border-color:rgba(255,255,255,0.35);">Call Duty Pharmacist</a>
+            </div>
           </div>
 
-          <div style="display:flex; flex-wrap:wrap; gap:12px; margin-top:18px;">
-            <a href="prescription.html" class="btn btn-accent">Upload Prescription</a>
-            <a href="tel:+915224001234" class="btn btn-primary">Talk to Pharmacist</a>
-          </div>
-        </div>
-
-        <div class="hero-bento-grid" aria-label="Pharmacy Trust Metrics">
-          <div class="hero-bento-card">
-            <strong>24×7 Open</strong>
-            <span>Day &amp; Night UPPC Pharmacists</span>
-          </div>
-          <div class="hero-bento-card">
-            <strong>2-Hour</strong>
-            <span>Express Lucknow Delivery</span>
-          </div>
-          <div class="hero-bento-card">
-            <strong>2°C–8°C</strong>
-            <span>Cold-Chain Insulin Care</span>
-          </div>
-          <div class="hero-bento-card">
-            <strong>100% Genuine</strong>
-            <span>Form 20/21 Licensed Stock</span>
+          <div class="glass-panel" aria-label="Live Pharmacy Status">
+            <div class="glass-row"><span>UP FSDA Circular</span><strong>FSDA/OC/2026-27/3208</strong></div>
+            <div class="glass-row"><span>Drug Licence</span><strong>UP/LKO/20/2024/0841</strong></div>
+            <div class="glass-row"><span>Cold-Chain Storage</span><strong>2°C – 8°C Monitored</strong></div>
+            <div class="glass-row"><span>Express Dispatch</span><strong>2-Hour Lucknow</strong></div>
           </div>
         </div>
       </section>
@@ -285,8 +278,9 @@
         productsGrid.innerHTML = list.map((m) => {
           const isOut = m.stock_status === 'Out of Stock';
           const pctOff = m.mrp > m.ptc ? Math.round(((m.mrp - m.ptc) / m.mrp) * 100) : 0;
+          const barWidth = Math.min(100, Math.max(15, pctOff * 2));
           return `
-            <article class="product-card">
+            <article class="product-card product-card-unique ${m.rx_required ? 'is-rx' : ''}">
               <div>
                 <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
                   <span class="badge ${m.rx_required ? 'badge-rx' : 'badge-otc'}">${m.rx_required ? 'Rx Required' : 'OTC'}</span>
@@ -299,10 +293,13 @@
                 <p style="margin:4px 0 0; font-size:0.82rem; color:var(--color-text-muted);">${escapeHtml(m.dosage_form)} · ${escapeHtml(m.pack_size)}</p>
               </div>
               <div>
-                <div class="price-row" style="margin-bottom:12px;">
+                <div class="price-row">
                   <span class="price-main">${PharmacyApp.formatCurrency(m.ptc)}</span>
                   <span class="price-mrp">${PharmacyApp.formatCurrency(m.mrp)}</span>
                   ${pctOff > 0 ? `<span class="badge badge-in">${pctOff}% OFF</span>` : ''}
+                </div>
+                <div class="savings-meter" title="Transparent savings vs MRP">
+                  <div class="savings-meter-fill" style="width:${barWidth}%;"></div>
                 </div>
                 <div style="display:flex; gap:8px;">
                   <a href="product.html?id=${m.id}" class="btn btn-outline btn-sm" style="flex:1;">Details</a>

@@ -474,3 +474,109 @@ th { background: var(--color-surface-soft); font-size: var(--text-xs); text-tran
   .no-print, .site-header, .site-footer { display: none !important; }
   .main-content { padding: 0; }
 }
+
+/* ==========================================================================
+   Unique Dribbble-Inspired Signature Pharmacy Touches
+   ========================================================================== */
+.hero-signature {
+  position: relative;
+  background: radial-gradient(circle at 85% 20%, rgba(20, 184, 166, 0.28), transparent 45%),
+              linear-gradient(135deg, #064e3b 0%, #0f766e 65%, #115e59 100%);
+  color: #ffffff;
+  border-radius: 28px;
+  padding: 40px 36px;
+  margin-bottom: 28px;
+  box-shadow: 0 20px 44px rgba(6, 78, 59, 0.22);
+  overflow: hidden;
+}
+
+.hero-signature h1 {
+  margin: 0 0 12px;
+  font-size: clamp(1.85rem, 3.4vw, 2.65rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+.hero-signature p {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.duty-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.25);
+}
+
+.signature-bento {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.10);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  padding: 20px;
+  display: grid;
+  gap: 12px;
+}
+
+.glass-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  font-size: 0.9rem;
+}
+
+.product-card-unique {
+  position: relative;
+  overflow: hidden;
+  border-top: 4px solid var(--color-primary);
+}
+
+.product-card-unique.is-rx {
+  border-top-color: var(--color-accent);
+}
+
+.savings-meter {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-surface-soft);
+  overflow: hidden;
+  margin: 8px 0 12px;
+}
+
+.savings-meter-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0f766e, #14b8a6);
+  border-radius: 999px;
+}
+
+@media (max-width: 860px) {
+  .signature-bento { grid-template-columns: 1fr; }
+  .hero-signature { padding: 28px 20px; border-radius: 22px; }
+}
