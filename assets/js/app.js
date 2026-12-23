@@ -125,17 +125,27 @@ window.PharmacyApp = (() => {
   }
 
   async function loadHeaderProfile() {
-    const localProfile = window.PharmacyStore ? window.PharmacyStore.getBusinessProfile() : null;
-    applyCmsToPage(localProfile);
+    const localOverride = window.PharmacyStore ? window.PharmacyStore.getLocalCmsOverride() : null;
+    const baseProfile = window.PharmacyStore ? window.PharmacyStore.getBusinessProfile() : null;
+    applyCmsToPage(baseProfile);
+
     try {
       const { profile } = await apiFetch('api/profile.php');
-      const merged = localProfile ? { ...profile, ...localProfile } : profile;
+      const merged = localOverride ? { ...profile, ...localOverride } : profile;
       applyCmsToPage(merged);
       const updEl = document.getElementById('lastUpdatedValue');
       if (updEl && profile.last_updated) updEl.textContent = formatDateTime(profile.last_updated);
       return merged;
     } catch {
-      return localProfile;
+      if (window.PharmacyStore && window.PharmacyStore.fetchPublishedConfig) {
+        const cfg = await window.PharmacyStore.fetchPublishedConfig();
+        if (cfg && cfg.profile) {
+          const merged = localOverride ? { ...cfg.profile, ...localOverride } : cfg.profile;
+          applyCmsToPage(merged);
+          return merged;
+        }
+      }
+      return baseProfile;
     }
   }
 

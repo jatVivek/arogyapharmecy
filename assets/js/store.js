@@ -28,14 +28,25 @@ window.PharmacyStore = (() => {
     ]
   };
 
-  function getBusinessProfile() {
+  async function fetchPublishedConfig() {
+    try {
+      const res = await fetch('pharmacy-config.json?t=' + Date.now(), { cache: 'no-store' });
+      if (res.ok) return await res.json();
+    } catch { /* ignore */ }
+    return null;
+  }
+
+  function getLocalCmsOverride() {
     try {
       const saved = JSON.parse(localStorage.getItem(CMS_PROFILE_KEY));
-      if (saved && typeof saved === 'object') {
-        return { ...DEFAULT_PROFILE, ...saved };
-      }
+      if (saved && typeof saved === 'object') return saved;
     } catch { /* ignore */ }
-    return { ...DEFAULT_PROFILE };
+    return null;
+  }
+
+  function getBusinessProfile() {
+    const saved = getLocalCmsOverride();
+    return saved ? { ...DEFAULT_PROFILE, ...saved } : { ...DEFAULT_PROFILE };
   }
 
   function saveBusinessProfile(profile) {
@@ -189,6 +200,8 @@ window.PharmacyStore = (() => {
   return {
     OWNER_WHATSAPP,
     DEFAULT_PROFILE,
+    fetchPublishedConfig,
+    getLocalCmsOverride,
     getBusinessProfile,
     saveBusinessProfile,
     resetBusinessProfile,

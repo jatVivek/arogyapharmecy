@@ -1,0 +1,47 @@
+{
+  "profile": {
+    "name": "Arogya Multispeciality Hospital Pharmacy",
+    "address": "Sector 12, Gomti Nagar, Lucknow, Uttar Pradesh – 226010",
+    "phone": "+91 522 400 1234",
+    "whatsapp_number": "915224001234",
+    "maps_url": "https://maps.google.com/?q=Sector+12+Gomti+Nagar+Lucknow+226010",
+    "theme_color": "#0f766e",
+    "hero_eyebrow": "Pharmacist On Duty 24×7 · UP FSDA Verified",
+    "hero_title": "Honest Medicine Pricing, Guided by Real Pharmacists",
+    "hero_sub": "Compare hospital PTC rates against MRP in real time, upload prescriptions in 30 seconds, and get 2-hour local delivery.",
+    "licences": [
+      {
+        "form": "Form 20 (Retail Drug Licence)",
+        "number": "UP/LKO/20/2024/0841",
+        "valid_till": "2029-12-31",
+        "status": "Active"
+      },
+      {
+        "form": "Form 21 (Schedule C & C1 Retail)",
+        "number": "UP/LKO/21/2024/0842",
+        "valid_till": "2029-12-31",
+        "status": "Active"
+      },
+      {
+        "form": "Form 20B / 21B (Wholesale & Hospital Supply)",
+        "number": "UP/LKO/20B-21B/2024/0843",
+        "valid_till": "2029-12-31",
+        "status": "Active"
+      }
+    ],
+    "pharmacists": [
+      {
+        "name": "Dr. Ramesh Kumar Verma",
+        "reg_no": "UP-PH/2018/45210",
+        "shift": "Day Shift: 8:00 AM – 8:00 PM",
+        "qualification": "M.Pharm, Reg. Pharmacist"
+      },
+      {
+        "name": "Priya Singh",
+        "reg_no": "UP-PH/2021/61892",
+        "shift": "Night Shift: 8:00 PM – 8:00 AM",
+        "qualification": "B.Pharm, Reg. Pharmacist"
+      }
+    ]
+  }
+}
