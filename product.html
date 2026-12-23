@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Medicine Details | Arogya Pharmacy</title>
-  <meta name="description" content="View generic salt, strength, pack size, expiry, MRP, PTC, and generic alternatives at Arogya Pharmacy.">
+  <title>Medicine Details | SHREE SHYAM PHARMACY</title>
+  <meta name="description" content="Developed by RUSA TECH for Demo — View generic salt, strength, pack size, expiry, MRP, PTC, and generic alternatives at SHREE SHYAM PHARMACY.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -18,7 +18,7 @@
         <a href="index.html" class="brand-block">
           <div class="brand-icon" aria-hidden="true">Rx</div>
           <div>
-            <p class="brand-title">Arogya Pharmacy</p>
+            <p class="brand-title" id="headerPharmacyName">SHREE SHYAM PHARMACY</p>
             <p class="brand-sub">UP FSDA Lic: UP/LKO/20/2024/0841</p>
           </div>
         </a>
@@ -61,7 +61,7 @@
         return;
       }
 
-      document.title = `${med.brand_name} | Arogya Pharmacy`;
+      document.title = `${med.brand_name} | SHREE SHYAM PHARMACY`;
       const savings = Math.max(0, med.mrp - med.ptc).toFixed(2);
       const isOut = med.stock_status === 'Out of Stock';
 
