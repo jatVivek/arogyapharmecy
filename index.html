@@ -28,9 +28,7 @@
         </a>
         <div class="header-meta">
           <a href="prescription.html" class="btn btn-accent btn-sm">Upload Prescription</a>
-          <a href="cart.html" class="btn btn-outline btn-sm" aria-label="View Cart">
-            Cart (<span data-cart-count>0</span>)
-          </a>
+          <a href="https://wa.me/915224001234?text=Hello%20Arogya%20Pharmacy%2C%20I%20want%20to%20order%20medicines." target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">WhatsApp Order</a>
           <button type="button" id="langToggleBtn" class="btn btn-outline btn-sm" aria-label="Switch Language">हिंदी</button>
         </div>
       </div>
@@ -180,7 +178,7 @@
           <h4>Customer Care</h4>
           <ul>
             <li><a href="prescription.html">Upload Prescription</a></li>
-            <li><a href="cart.html">View Cart &amp; Checkout</a></li>
+            <li><a href="https://wa.me/915224001234?text=Hello%20Arogya%20Pharmacy%2C%20I%20want%20to%20order%20medicines." target="_blank" rel="noopener noreferrer">Order on WhatsApp</a></li>
             <li><a href="credentials.html">Licences &amp; Pharmacists</a></li>
             <li><a href="admin.html">Staff Admin Portal</a></li>
           </ul>
@@ -207,7 +205,6 @@
   <script>
     (async () => {
       PharmacyApp.initCommon();
-      PharmacyStore.updateCartBadge();
 
       const searchInput = document.getElementById('searchInput');
       const autocompleteList = document.getElementById('autocompleteList');
@@ -303,24 +300,15 @@
                 </div>
                 <div style="display:flex; gap:8px;">
                   <a href="product.html?id=${m.id}" class="btn btn-outline btn-sm" style="flex:1;">Details</a>
-                  <button type="button" class="btn btn-primary btn-sm" style="flex:1;" ${isOut ? 'disabled' : ''} data-add-id="${m.id}">
-                    ${isOut ? 'Unavailable' : '+ Add'}
-                  </button>
+                  ${isOut
+                    ? `<button type="button" class="btn btn-outline btn-sm" style="flex:1;" disabled>Unavailable</button>`
+                    : `<a href="${PharmacyStore.getWhatsAppOrderUrl(m, 1)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="flex:1;">Order on WhatsApp</a>`
+                  }
                 </div>
               </div>
             </article>
           `;
         }).join('');
-
-        productsGrid.querySelectorAll('[data-add-id]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            const id = Number(btn.getAttribute('data-add-id'));
-            const med = catalog.find((x) => Number(x.id) === id);
-            if (!med) return;
-            PharmacyStore.addToCart(med, 1);
-            PharmacyApp.showToast(`${med.brand_name} added to cart.`);
-          });
-        });
       }
 
       document.querySelectorAll('.cat-tile').forEach((tile) => {

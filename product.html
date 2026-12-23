@@ -24,7 +24,7 @@
         </a>
         <div class="header-meta">
           <a href="prescription.html" class="btn btn-accent btn-sm">Upload Prescription</a>
-          <a href="cart.html" class="btn btn-outline btn-sm">Cart (<span data-cart-count>0</span>)</a>
+          <a href="tel:+915224001234" class="btn btn-outline btn-sm">Call Pharmacy</a>
         </div>
       </div>
     </div>
@@ -51,7 +51,6 @@
   <script src="assets/js/store.js"></script>
   <script>
     (async () => {
-      PharmacyStore.updateCartBadge();
       const params = new URLSearchParams(window.location.search);
       const id = Number(params.get('id') || 1);
       const catalog = await PharmacyStore.fetchCatalog();
@@ -97,7 +96,7 @@
 
             ${med.rx_required ? `
               <div class="alert alert-warn">
-                <strong>Prescription required:</strong> You can add this to your cart now and upload a doctor’s prescription before checkout.
+                <strong>Prescription required:</strong> Please share a photo of your doctor’s prescription on WhatsApp when ordering.
               </div>
             ` : ''}
 
@@ -109,9 +108,10 @@
                 <option value="3">3</option>
                 <option value="5">5</option>
               </select>
-              <button type="button" id="addToCartBtn" class="btn btn-primary" style="flex:1;" ${isOut ? 'disabled' : ''}>
-                ${isOut ? 'Currently Out of Stock' : 'Add to Cart'}
-              </button>
+              ${isOut
+                ? `<button type="button" class="btn btn-outline" style="flex:1;" disabled>Currently Out of Stock</button>`
+                : `<a id="waOrderBtn" href="${PharmacyStore.getWhatsAppOrderUrl(med, 1)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="flex:1;">Order on WhatsApp</a>`
+              }
             </div>
             <a href="tel:+915224001234" class="btn btn-outline" style="width:100%;">Ask a Pharmacist (+91 522 400 1234)</a>
           </div>
@@ -143,11 +143,13 @@
         </details>
       `;
 
-      document.getElementById('addToCartBtn').addEventListener('click', () => {
-        const qty = Number(document.getElementById('qtySelect').value || 1);
-        PharmacyStore.addToCart(med, qty);
-        PharmacyApp.showToast(`Added ${qty} × ${med.brand_name} to cart.`);
-      });
+      const qtySelect = document.getElementById('qtySelect');
+      const waOrderBtn = document.getElementById('waOrderBtn');
+      if (qtySelect && waOrderBtn) {
+        qtySelect.addEventListener('change', () => {
+          waOrderBtn.href = PharmacyStore.getWhatsAppOrderUrl(med, Number(qtySelect.value || 1));
+        });
+      }
 
       const alts = catalog.filter((m) => m.category === med.category && Number(m.id) !== Number(med.id)).slice(0, 3);
       if (alts.length) {

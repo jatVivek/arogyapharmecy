@@ -1,7 +1,6 @@
-// Arogya Pharmacy — Client Store, Cart, Prescription State & Medicine Catalog Helpers
+// Arogya Pharmacy — Catalog, Prescription State & Direct WhatsApp Ordering
 window.PharmacyStore = (() => {
-  const CART_KEY = 'arogya_cart_v1';
-  const SAVED_KEY = 'arogya_saved_v1';
+  const OWNER_WHATSAPP = '915224001234';
   const RX_KEY = 'arogya_prescriptions_v1';
 
   const FALLBACK_MEDICINES = [
@@ -90,42 +89,14 @@ window.PharmacyStore = (() => {
     return words.some((w) => w.length >= 4 && levenshtein(q, w.slice(0, q.length)) <= 2);
   }
 
-  function getCart() {
-    try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch { return []; }
+  function getWhatsAppOrderUrl(med, qty = 1) {
+    const msg = `Hello Arogya Pharmacy, I would like to order:\n• Medicine: ${med.brand_name} (${med.generic_name})\n• Pack: ${med.pack_size}\n• Quantity: ${qty}\n• Listed Price: ₹${Number(med.ptc).toFixed(2)}\nPlease confirm availability.`;
+    return `https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(msg)}`;
   }
 
-  function saveCart(items) {
-    localStorage.setItem(CART_KEY, JSON.stringify(items));
-    updateCartBadge();
-  }
-
-  function addToCart(med, qty = 1) {
-    const cart = getCart();
-    const idx = cart.findIndex((i) => Number(i.id) === Number(med.id));
-    if (idx >= 0) {
-      cart[idx].qty += qty;
-    } else {
-      cart.push({
-        id: med.id,
-        brand_name: med.brand_name,
-        generic_name: med.generic_name,
-        ptc: Number(med.ptc),
-        mrp: Number(med.mrp),
-        rx_required: Boolean(med.rx_required),
-        cold_chain: Boolean(med.cold_chain),
-        pack_size: med.pack_size || '1 Pack',
-        qty
-      });
-    }
-    saveCart(cart);
-  }
-
-  function getSaved() {
-    try { return JSON.parse(localStorage.getItem(SAVED_KEY)) || []; } catch { return []; }
-  }
-
-  function saveForLaterList(items) {
-    localStorage.setItem(SAVED_KEY, JSON.stringify(items));
+  function getWhatsAppRxUrl(phone, fileName) {
+    const msg = `Hello Arogya Pharmacy, I have uploaded my prescription (${fileName}) from phone ${phone}. Please review and confirm my medicines.`;
+    return `https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(msg)}`;
   }
 
   function getPrescriptions() {
@@ -138,24 +109,14 @@ window.PharmacyStore = (() => {
     localStorage.setItem(RX_KEY, JSON.stringify(list));
   }
 
-  function updateCartBadge() {
-    const count = getCart().reduce((sum, i) => sum + (i.qty || 1), 0);
-    document.querySelectorAll('[data-cart-count]').forEach((el) => {
-      el.textContent = String(count);
-    });
-  }
-
   return {
+    OWNER_WHATSAPP,
     fetchCatalog,
     enrichMedicine,
     matchesQuery,
-    getCart,
-    saveCart,
-    addToCart,
-    getSaved,
-    saveForLaterList,
+    getWhatsAppOrderUrl,
+    getWhatsAppRxUrl,
     getPrescriptions,
-    addPrescriptionRecord,
-    updateCartBadge
+    addPrescriptionRecord
   };
 })();

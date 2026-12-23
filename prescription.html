@@ -23,7 +23,7 @@
           </div>
         </a>
         <div class="header-meta">
-          <a href="cart.html" class="btn btn-outline btn-sm">Cart (<span data-cart-count>0</span>)</a>
+          <a href="index.html" class="btn btn-outline btn-sm">Browse Medicines</a>
           <a href="tel:+915224001234" class="btn btn-primary btn-sm">Talk to a Pharmacist</a>
         </div>
       </div>
@@ -69,10 +69,10 @@
           </form>
 
           <div id="rxSuccessBox" class="alert alert-info" style="display:none; margin-top:16px;">
-            <strong>Prescription received!</strong> Our duty pharmacist is reviewing it now.
+            <strong>Prescription ready!</strong> Tap below to send your prescription directly to the pharmacy owner on WhatsApp.
             <div style="margin-top:10px; display:flex; gap:10px; flex-wrap:wrap;">
-              <a href="cart.html" class="btn btn-primary btn-sm">Continue to Cart</a>
-              <a href="checkout.html" class="btn btn-outline btn-sm">Proceed to Checkout</a>
+              <a id="waRxLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Send on WhatsApp</a>
+              <a href="index.html" class="btn btn-outline btn-sm">Back to Medicines</a>
             </div>
           </div>
         </section>
@@ -96,7 +96,6 @@
   <script src="assets/js/store.js"></script>
   <script>
     (() => {
-      PharmacyStore.updateCartBadge();
       const form = document.getElementById('rxForm');
       const fileInput = document.getElementById('rxFile');
       const phoneInput = document.getElementById('rxPhone');
@@ -152,8 +151,9 @@
         document.getElementById('step2').className = 'step-item done';
         document.getElementById('step3').className = 'step-item done';
         document.getElementById('step4').className = 'step-item active';
+        document.getElementById('waRxLink').href = PharmacyStore.getWhatsAppRxUrl(phone, file.name);
         document.getElementById('rxSuccessBox').style.display = 'block';
-        PharmacyApp.showToast('Prescription uploaded for pharmacist review.');
+        PharmacyApp.showToast('Ready to send on WhatsApp.');
       });
     })();
   </script>
