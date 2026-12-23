@@ -90,6 +90,7 @@ window.PharmacyApp = (() => {
     if (profile.theme_color) {
       document.documentElement.style.setProperty('--color-primary', profile.theme_color);
       document.documentElement.style.setProperty('--color-primary-hover', profile.theme_color);
+      document.documentElement.style.setProperty('--color-primary-soft', `${profile.theme_color}1a`);
     }
     const nameEl = document.getElementById('headerPharmacyName');
     if (nameEl && profile.name) nameEl.textContent = profile.name;
@@ -167,6 +168,12 @@ window.PharmacyApp = (() => {
 
 document.addEventListener('DOMContentLoaded', () => {
   if (window.PharmacyStore && window.PharmacyApp) {
+    window.PharmacyApp.applyCmsToPage(window.PharmacyStore.getBusinessProfile());
+  }
+});
+
+window.addEventListener('storage', (e) => {
+  if (e.key === 'arogya_cms_profile_v1' && window.PharmacyStore && window.PharmacyApp) {
     window.PharmacyApp.applyCmsToPage(window.PharmacyStore.getBusinessProfile());
   }
 });

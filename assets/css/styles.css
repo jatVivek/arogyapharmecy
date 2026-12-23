@@ -238,7 +238,7 @@ a:hover { text-decoration: underline; }
   font-size: var(--text-xs); font-weight: 700; white-space: nowrap;
 }
 .badge-rx { background: #fff7ed; color: #c2410c; }
-.badge-otc { background: #ecfdf5; color: #0f766e; }
+.badge-otc { background: var(--color-primary-soft); color: var(--color-primary); }
 .badge-in, .status-in { background: var(--success-bg); color: var(--success); }
 .badge-low, .status-low { background: var(--warning-bg); color: var(--warning); }
 .badge-out, .status-out { background: var(--danger-bg); color: var(--color-danger); }
@@ -572,7 +572,7 @@ th { background: var(--color-surface-soft); font-size: var(--text-xs); text-tran
 
 .savings-meter-fill {
   height: 100%;
-  background: linear-gradient(90deg, #0f766e, #14b8a6);
+  background: var(--color-primary);
   border-radius: 999px;
 }
 
