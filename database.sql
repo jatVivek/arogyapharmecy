@@ -101,7 +101,19 @@ INSERT INTO `medicines` (`brand_name`, `generic_name`, `manufacturer`, `category
 ('Asthalin Respules', 'Salbutamol 2.5mg/2.5ml Nebuliser Solution', 'Cipla Ltd', 'Respiratory', 28.50, 34.20, 43.00, 'In Stock'),
 ('Adrenaline 1mg/ml Inj', 'Epinephrine 1mg/ml Ampoule', 'Neon Laboratories', 'Emergency', 11.20, 13.44, 18.50, 'In Stock'),
 ('Atropine Sulphate Inj', 'Atropine 0.6mg/ml Ampoule', 'Neon Laboratories', 'Emergency', 9.80, 11.76, 16.00, 'In Stock'),
-('Meronem 1g Inj', 'Meropenem 1000mg IV Injection', 'AstraZeneca', 'Antibiotics', 640.00, 768.00, 980.00, 'Out of Stock');
+('Meronem 1g Inj', 'Meropenem 1000mg IV Injection', 'AstraZeneca', 'Antibiotics', 640.00, 768.00, 980.00, 'Out of Stock'),
+('Piptaz 4.5g Inj', 'Piperacillin 4000mg + Tazobactam 500mg IV', 'Cipla Ltd', 'Antibiotics', 210.00, 252.00, 325.00, 'In Stock'),
+('Clexane 40mg/0.4ml', 'Enoxaparin Sodium 40mg Prefilled Syringe', 'Sanofi India', 'Cardiac', 345.00, 414.00, 498.00, 'In Stock'),
+('Lasix 2ml Inj', 'Furosemide 20mg/2ml Injection', 'Sanofi India', 'Cardiac', 8.50, 10.20, 14.00, 'In Stock'),
+('Shelcal 500', 'Calcium 500mg + Vitamin D3 250IU (15s)', 'Torrent Pharmaceuticals', 'Supplements', 98.00, 117.60, 144.00, 'In Stock'),
+('Neurobion Forte', 'Vitamin B1 + B6 + B12 + Nicotinamide (30s)', 'Procter & Gamble Health', 'Supplements', 31.20, 37.44, 46.50, 'In Stock'),
+('Calpol 250mg/5ml Syrup', 'Paracetamol 250mg/5ml Paediatric Suspension (60ml)', 'GlaxoSmithKline', 'Pediatrics', 32.00, 38.40, 48.00, 'In Stock'),
+('Ondem Syrup 30ml', 'Ondansetron 2mg/5ml Oral Solution', 'Alkem Laboratories', 'Pediatrics', 29.50, 35.40, 45.00, 'In Stock'),
+('Levipil 500', 'Levetiracetam 500mg Tablet (10s)', 'Sun Pharma', 'Neurology', 104.00, 124.80, 152.00, 'In Stock'),
+('Pregalin 75', 'Pregabalin 75mg Capsule (10s)', 'Torrent Pharmaceuticals', 'Neurology', 118.00, 141.60, 174.00, 'Low Stock'),
+('Moxiflox Eye Drops', 'Moxifloxacin 0.5% w/v Ophthalmic Solution (5ml)', 'Sun Pharma', 'Ophthalmology', 68.00, 81.60, 99.00, 'In Stock'),
+('Betadine 10% Ointment', 'Povidone Iodine 10% w/w (20g Tube)', 'Win-Medicare', 'Dermatology', 72.00, 86.40, 108.00, 'In Stock'),
+('T-Bact Ointment', 'Mupirocin 2% w/w Topical Ointment (5g)', 'GlaxoSmithKline', 'Dermatology', 89.00, 106.80, 132.00, 'In Stock');
 
 INSERT INTO `audit_logs` (`username`, `action_type`, `description`) VALUES
 ('system', 'SEED', 'Initial UP FSDA Circular FSDA/OC/2026-27/3208 database seeded with 20 medicines.');
