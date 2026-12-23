@@ -170,6 +170,15 @@ window.PharmacyApp = (() => {
         setLang(currentLang === 'en' ? 'hi' : 'en');
       });
     }
+    const menuBtn = document.getElementById('mobileMenuBtn');
+    const navEl = document.getElementById('primaryNav');
+    if (menuBtn && navEl) {
+      menuBtn.addEventListener('click', () => {
+        const isOpen = navEl.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', String(isOpen));
+        menuBtn.textContent = isOpen ? '✕' : '☰';
+      });
+    }
     loadHeaderProfile();
   }
 
